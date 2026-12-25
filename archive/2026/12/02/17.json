@@ -1,0 +1,69 @@
+[
+  {
+    "id": "1b328aefeb02b8ee7ea4",
+    "category": "game",
+    "title": "더블유게임즈, 게임 개발부터 마케팅까지 AI 확대…사업 경쟁력 강화",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFByMjZXRDVleUZFX1dZUTRmWlFOR3pSNThiMTBfc1ZTRmRod0xxNll5RHMwam1PN2lBeVpyUWlSc0otQlN6X3cwZUdLWmYxOGlDT3diQ2QxMkVjanM3OUZlMEZPWTdiRG5QMXNr?oc=5",
+    "source": "서울경제TV",
+    "published": "2026-12-02T17:00:00+09:00",
+    "tags": [
+      "게임 개발"
+    ]
+  },
+  {
+    "id": "98d58903ce9a599fd092",
+    "category": "dev",
+    "title": "개발자 도움 없이 AI 에이전트로 블로그 SEO 점검 자동화하기",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE83Um4tSzBPT2FlV1lHejVMMHoxd0hpSmZRRHdmWWQwWnU3cDhKeTVDMXJ5MXJZeDV2U0ptcnBOTENsc0JVX2dVenhhYXpnMzI5Z1lJTUlhZ1I5QXFsaWJ0LVl2MVJWZ25XOEpTbURR?oc=5",
+    "source": "오픈애즈",
+    "published": "2026-12-02T17:00:00+09:00",
+    "tags": [
+      "에이전트",
+      "자동화"
+    ]
+  },
+  {
+    "id": "b8ba058abfbef9173217",
+    "category": "game",
+    "title": "원스토어, AI 코딩 도구로 게임 출시까지…결제·광고 연동 지원",
+    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPLUd0Ni1iT2YxU2NZVG5OaWNYeU1haDZnMW1DSDBPdWRKZ29YS0h2bXZfYl85X1o0Q2RtTXE3TjlGVnNObGpaWlNuUjRvLXVhYnFsVXlpN2kxdV9YSEpUM3lQRjZ6cUNqU3RKS3ZRdVRUSzBzbWc2WTRSckUwY19RMQ?oc=5",
+    "source": "이데일리",
+    "published": "2026-12-02T17:00:00+09:00",
+    "tags": [
+      "AI 코딩"
+    ]
+  },
+  {
+    "id": "7fcb74fbeb64d7bf5e88",
+    "category": "game",
+    "title": "더 샌드박스, AI 게임 제작 플랫폼 ‘더 샌드박스 스튜디오’ 공개… 개발부터 출시·수익화까지 지원",
+    "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE50UTVwZkNlYzQxVDh3LVFpXzM4Z2NRb2RSTUlDTkhSOGFQb0xpRjh3UVBlWVpDTTJFWkIwd2hDVGt6SE1FR2dhbGZn?oc=5",
+    "source": "코인리더스",
+    "published": "2026-12-02T17:00:00+09:00",
+    "tags": [
+      "게임 개발"
+    ]
+  },
+  {
+    "id": "501a3ac10ca583f09902",
+    "category": "dev",
+    "title": "ElizaOS는 블록체인 인프라 위에서 자율 AI 에이전트를 위한 개발자 프레임워크입니다",
+    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE12djVZeWZfdzlvNV9iUUJ6SnBZV1lfazlWUTdaSmFsUG5YU2s1a2RoQVYtREt6YlY1eXgxOFJGNXRFdUNEdUVPS1ZDT0FyZXdaaG9OVWpscEZZVzRmRVE?oc=5",
+    "source": "OneBullEx",
+    "published": "2026-12-02T17:00:00+09:00",
+    "tags": [
+      "에이전트"
+    ]
+  },
+  {
+    "id": "362b5ccd6110b3f0fb68",
+    "category": "dev",
+    "title": "LLM 검열 해제 도구 '헤레틱' 개발자, 인도 자택서 숨진 채 발견 - AI 매터스 갤러리",
+    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9GZzFKRHF0UlZhM083dlVacU1MR0dHcXZxd05vUzBOV2NTNGR2M00tN3hCMHNXMnc4Y0ZBdDRuRjhzeEl4ZEVnTGRNU0M4Mkt4cVdSV29WM1ZnU2VQbnBCX1dHRHk4SW9pRVFGeEItSVlxTm8?oc=5",
+    "source": "갤러리",
+    "published": "2026-12-02T17:00:00+09:00",
+    "tags": [
+      "개발 도구"
+    ]
+  }
+]

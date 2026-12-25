@@ -1,0 +1,104 @@
+[
+  {
+    "id": "14a1828f06e81dab1d46",
+    "category": "game",
+    "title": "AI도 게임에 정신 팔린다?... 게임 활용한 AI 공격 회피 기법 눈길",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5kaTBFOWxVYUJrLUdfdGgxcFB1NnlvdFFZWlFia1NZU1JuWEtzVTE5SkRWN0VacHl6dDFNU25mUXpZYzdVWWhsZ3JOa0hHZmhUOXQ4c1N2NVlhQjJScEhOZ3ZUbmozU0V5NnB3?oc=5",
+    "source": "보안뉴스",
+    "published": "2026-12-14T17:00:00+09:00",
+    "tags": [
+      "게임 산업"
+    ]
+  },
+  {
+    "id": "e72f30b8b3e6a7f0d1cb",
+    "category": "game",
+    "title": "게임 개발 경험 없이 AI로 3주 만에 고향을 144km² 오픈 월드로 만들었다",
+    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE81QXBXVkNfNXd5ZHBFT21KX2thVkJvdndISXotTElFSXZnZV93UzNPTThHTV9XNDZmZ2c4a3BjdE9aQlRGaDJmNHhncw?oc=5",
+    "source": "GeekNews",
+    "published": "2026-12-14T17:00:00+09:00",
+    "tags": [
+      "게임 개발"
+    ]
+  },
+  {
+    "id": "9e84b5a223bf4356b0d7",
+    "category": "dev",
+    "title": "앤트로픽 “사회과학 연구서 AI 코딩 에이전트 활용 2배 증가”",
+    "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5Tb0JnWmQ3bEZKa0tyZVdmUkpxRUo2NUhiRE40NHQ0V1M1UThpRzNMZFRfSVNNa0c4NC1HcGVUU2JuQnJvNFNIaXFRZzFWQQ?oc=5",
+    "source": "전자신문",
+    "published": "2026-12-14T17:00:00+09:00",
+    "tags": [
+      "Claude",
+      "에이전트",
+      "AI 코딩"
+    ]
+  },
+  {
+    "id": "44826838f78388a2726a",
+    "category": "dev",
+    "title": "유라클, 업스테이지 LLM 탑재한 AI 코딩 도구로 금융·공공 공략",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5yTXZaenNzU1pRVkRGLS00d0VYRGFqTlZTSW5WYmwxOWd6MWV2TGRiYVR0dnJXSEhuM2FSUngyUjlBZl9QZDZmc1E2dnFtb09PWmZjbl9LUW5DVW03TnlXU1RYeG8?oc=5",
+    "source": "디지털데일리",
+    "published": "2026-12-14T17:00:00+09:00",
+    "tags": [
+      "AI 코딩"
+    ]
+  },
+  {
+    "id": "beaee4f85135bd919d3a",
+    "category": "dev",
+    "title": "S2W, AI 코딩에도 소스코드 저작권 지키는 'SWIFT' 개발",
+    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1ha2dHNVZVZ2xrVEJTUkl3anhRVkVhWGdHUlhEOHg3Z3hHZnVXNGtsVVZSc2F5bXloeVE0Mm1WdUNPb2Q2MDNOeWhBckJsM0haR1p2ME9xMldTUE1ydTBxZkF0bXlobUVSanc?oc=5",
+    "source": "AI타임스",
+    "published": "2026-12-14T17:00:00+09:00",
+    "tags": [
+      "AI 코딩"
+    ]
+  },
+  {
+    "id": "bc4c25a235aac8d99617",
+    "category": "dev",
+    "title": "Show GN: CodeVibe 2.0 - 여러 AI 코딩 에이전트가 함께 개발하고 서로의 코드를 리뷰하는 도구",
+    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1jMU9mWUdKa283VlZyNkhtSXlaR3ZabHQ0dnZqYlItY0kwdkRLcnZVWXAyQ3B1MDVnTjZ2SVVIYUtkYm1VTHFXVjZ6NA?oc=5",
+    "source": "GeekNews",
+    "published": "2026-12-14T17:00:00+09:00",
+    "tags": [
+      "에이전트",
+      "AI 코딩"
+    ]
+  },
+  {
+    "id": "8c0f12b7fe7a87745722",
+    "category": "dev",
+    "title": "S2W, AI 기반 소스코드 워터마크 제거 공격 방어 기술 공개",
+    "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE13U09vSl84bDhPVS1GcFJrQWVPcDRTV0pHX0tOS0NiUG5QRXRkMmFmVFU2cmZNb25pMGE4LUdxZ0FhRnR1aWN1eklYdmd2QQ?oc=5",
+    "source": "전자신문",
+    "published": "2026-12-14T17:00:00+09:00",
+    "tags": [
+      "AI 코딩"
+    ]
+  },
+  {
+    "id": "2b3167ef63e8ba968737",
+    "category": "dev",
+    "title": "AI가 다시 쓴 코드도 저작권 식별...S2W, 워터마킹 기술 제안",
+    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBrRkJMMXVIajJ5Nk9VSVhISGc5ZjZ3Wjh6Wm9rdTlKU2gwQ0NtUWxKbVdrb2xNTGVrOVFLUkw3b3lObk1ZdmVsM1JNVXdkdTFDUHhxWThpNEVUd1VQb2E2NXNFdXQtZw?oc=5",
+    "source": "디일렉",
+    "published": "2026-12-14T17:00:00+09:00",
+    "tags": [
+      "AI 코딩"
+    ]
+  },
+  {
+    "id": "9e06c1bcfa18e85ddcfc",
+    "category": "dev",
+    "title": "바이브 코딩을 위한 최고의 AI 코드 생성기 10선 (12월 2026)",
+    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE15eTRKNHFKQ2p5cm05bEsxdGhfQ2lpaEFickNWV01YZTVkeEthNUdRTEZhUlU1anJHcjFSZ2JOX1lkcnl0Z3ctUmNjdW54X1lqVzBtNGlpUEVDa19C?oc=5",
+    "source": "Unite.AI",
+    "published": "2026-12-14T17:00:00+09:00",
+    "tags": [
+      "AI 코딩"
+    ]
+  }
+]

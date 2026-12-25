@@ -1,0 +1,58 @@
+[
+  {
+    "id": "1173892bcad9e8939dcd",
+    "category": "dev",
+    "title": "OpenAI가 이제 Codex에서 코드로 작곡하는 걸 금지했나?",
+    "url": "https://news.hada.io/topic?id=39653",
+    "source": "GeekNews",
+    "published": "2026-12-25T09:50:41+09:00",
+    "tags": [
+      "OpenAI",
+      "AI 코딩"
+    ]
+  },
+  {
+    "id": "dcd8dd1908a7e76a2468",
+    "category": "game",
+    "title": "캡콤 사장 \"창작 핵심은 인간의 영역, AI 결과물 안 넣는다\"",
+    "url": "https://www.gamemeca.com/view.php?gid=1786359",
+    "source": "게임메카",
+    "published": "2026-12-25T09:17:57+09:00",
+    "tags": [
+      "게임 산업"
+    ]
+  },
+  {
+    "id": "9f089b4d276f4f92624b",
+    "category": "game",
+    "title": "닌텐도, AI 이미지 인식 기업 PUX 연결 자회사로 인수",
+    "url": "https://www.gamemeca.com/view.php?gid=1786357",
+    "source": "게임메카",
+    "published": "2026-12-25T09:06:45+09:00",
+    "tags": [
+      "그래픽"
+    ]
+  },
+  {
+    "id": "5b2503e02d029ef38f5a",
+    "category": "game",
+    "title": "AI가 바꾼 개발 생태계, 침체 벗어난 PC·콘솔 시장…K-게임 반등 기대",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE41WkpfSWpDdGNzZ3pmaFEyaUhOS28zcDNXWENGeFlQY3BrT1pHSWlVZ1g1Zkt2Zi1XeUdCRzNCNFduN1BKZ19PeVdIcmU5NXh6UGM5Umdn?oc=5",
+    "source": "지디넷코리아",
+    "published": "2026-12-25T09:04:37+09:00",
+    "tags": [
+      "게임 산업"
+    ]
+  },
+  {
+    "id": "09d8518dfece3c944ef3",
+    "category": "dev",
+    "title": "가계부·재고 관리 앱 직접 짠다…AI 비서가 만든 '50대 코딩족'",
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9XM1kxampkdUR3XzdENm45NmFqV3Z6Tkc2MURUelVfcTN4Mzk0X3lGT3Mxa1VqOXg0bk1zSFJLbTJDMWRKWjBYZVpzdmVTSHNYc2hxQzhxYlRXazVGUG5QUtIBeEFVX3lxTE1BSENNZEd2VW1idEpmbHcwX3NPc3lCS2Zodng3d205SGNVLThBVGlzR3dvM1M0dWc2aVZYMnRmMWItTDFQZDlORWpaTWFtRlZ4WkZucXdlSUNOTVNRRVREamNkRmZaTTBlLW9JbkxaVDlocDdwc1Y4aA?oc=5",
+    "source": "뉴시스",
+    "published": "2026-12-25T09:00:00+09:00",
+    "tags": [
+      "AI 코딩"
+    ]
+  }
+]

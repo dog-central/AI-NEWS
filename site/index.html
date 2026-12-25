@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI NEWS · 게임과 개발</title>
+<meta name="description" content="매시간 수집하는 게임과 개발 분야 AI 뉴스. 태그와 기간별로 살펴보고 원문을 읽어보세요.">
+<link rel="icon" href="./logo.svg">
+<link rel="alternate" type="application/rss+xml" title="AI NEWS" href="./feed.xml">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./art.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="./"><img src="./logo.svg" width="36" height="36" alt="">AI NEWS</a>
+<button id="saved" aria-pressed="false"><i data-icon="save"></i>보관함<span id="total"></span></button>
+<span class="sep"></span>
+<button id="theme" aria-label="화면 테마 변경"><i data-icon="moon"></i></button>
+<a href="https://github.com/dog-central/AI-NEWS" aria-label="GitHub 저장소" target="_blank" rel="noopener noreferrer"><i data-icon="github"></i></a>
+</nav></header>
+<main>
+<section id="hero">
+<canvas width="320" height="60" aria-hidden="true"></canvas>
+<div class="intro">
+<div id="date"></div>
+<h1>AI 뉴스 피드<span>.</span></h1>
+<div id="status"><b></b><span id="updated">뉴스 불러오는 중</span></div>
+</div>
+</section>
+<section class="tools" aria-label="뉴스 필터">
+<div id="tabs"></div>
+<label class="search"><i data-icon="search"></i><input id="query" type="search" aria-label="뉴스 검색" placeholder="뉴스 검색"></label>
+<button id="period" aria-haspopup="dialog"><i data-icon="calendar"></i><span>최근 7일</span><i data-icon="down"></i></button>
+</section>
+<div class="layout">
+<section aria-label="뉴스 목록">
+<div id="filters"></div>
+<div id="feed" aria-live="polite"></div>
+<button id="more" hidden>뉴스 더 보기<i data-icon="down"></i></button>
+</section>
+<aside>
+<section class="panel popular"><h2><i data-icon="hash"></i>인기 태그</h2><div id="tags"></div></section>
+<section class="panel activity"><h2><i data-icon="chart"></i>최근 7일<span id="weekly"></span></h2><div id="chart"></div></section>
+<a class="rss" href="./feed.xml"><i data-icon="rss"></i>RSS 구독<i data-icon="arrow"></i></a>
+</aside>
+</div>
+<footer>AI NEWS &nbsp; · &nbsp; dog-central <span>모든 날짜와 시간은 한국 시간(KST) 기준입니다.</span></footer>
+</main>
+<dialog id="calendar">
+<form id="range">
+<div class="dialogtitle"><h2>기간 선택</h2><button type="button" aria-label="닫기" id="close"><i data-icon="close"></i></button></div>
+<div id="presets"></div>
+<label>시작일<input type="date" id="start" required></label>
+<label>종료일<input type="date" id="end" required></label>
+<button type="submit">기간 적용</button>
+</form>
+</dialog>
+</body>
+</html>

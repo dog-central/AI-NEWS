@@ -1,0 +1,47 @@
+[
+  {
+    "id": "7f64d36dae1708f23ace",
+    "category": "dev",
+    "title": "오픈AI, 개발자 채용서 코딩보다 판단력·책임감 중시",
+    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOUjNWTFN6cnZ6cGgzVDN3YXhBUnM3VjcyejducDFyUEtFdUVYMVRWTExFeWJKVjVqV3JlMjduNU5xbmZBZWc3TWVsMTlnZDE0djVPbWRabEQ0SWdZaXhlRVpxWS1YN19FX0FkZl96d2dsX0VmMjdzdGpsV0NFQmJGWFJVVkllZ1ZR?oc=5",
+    "source": "글로벌이코노믹",
+    "published": "2026-12-01T17:00:00+09:00",
+    "tags": [
+      "OpenAI",
+      "AI 코딩"
+    ]
+  },
+  {
+    "id": "933de7bf079ad5b28d69",
+    "category": "dev",
+    "title": "개발자 한 명이 '소프트웨어 공장' 돌린다…AWS가 그리는 AI 개발 시대",
+    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1QWHB0S3JUdm13T3RPcWREbVJYRk9zZ3RIRTh1WGFscDlzM1gzb084S1R5TFBBZlFmN2R2S29aVVVCWDlvZTh1VVI3T19TTWRZUTJUOENB?oc=5",
+    "source": "지디넷코리아",
+    "published": "2026-12-01T17:00:00+09:00",
+    "tags": [
+      "개발 도구"
+    ]
+  },
+  {
+    "id": "efe6f6ee084c4ef78732",
+    "category": "dev",
+    "title": "\"인기 AI 코딩 툴 '커서' 역사 속으로\"… 스페이스X, '그록 빌드'로 전면 통합",
+    "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxQSlNSSGJVdjdIRWZBdWRXUlJZaW9pMDJ6WjkwUHZSRWVQZWNEME5RcjBNcjU4N2MwT01oclVTOUpueG1adURzSHlvZnBjYndCOFFyM1hFWGY5R3RPd3o4QV9NNXZJX3c5QmVOM2I1N19aWmxoVjhLbl9PcUlJdDFCYkM5V2RURGZGZXJVWVRoTmVmSF80YVd6Z2lGZlR4UW83LXFDRjc4R29iQXBkMkU5Y2hsWVFXcjJ3ZXRrTnVvNE50UWpybkFKQy1VMFhlU0p5U0U3emkxb3ZBd2NkU0lubmo3TmdkN1d2c2hwSTd3aFZDTG04LTNOYjk5el8tVWVhdUYyVHVKdTNFbmVvX25nZlM5WDNpdnIzbnd3dXV5cFNxWXphUWc?oc=5",
+    "source": "테크42",
+    "published": "2026-12-01T17:00:00+09:00",
+    "tags": [
+      "AI 코딩"
+    ]
+  },
+  {
+    "id": "f4ff1b05542bf1daf287",
+    "category": "game",
+    "title": "원스토어, AI 게임 개발자 위한 출시 지원 도구 공개",
+    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBEVUd0OHlSUEJ4TklqZ0V5bjlfU21HdWlRUmJMUlJ0MXRjd29FZzJLWjhGel9EYTd0elRMbVRtNUFCb0xsRkxDYUdFd3I3X1pLVXozWTVyWWVnd1F2aDVxWTlNbnZHSWtnWlF2SQ?oc=5",
+    "source": "경향게임스",
+    "published": "2026-12-01T17:00:00+09:00",
+    "tags": [
+      "게임 개발"
+    ]
+  }
+]

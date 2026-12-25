@@ -1,0 +1,58 @@
+[
+  {
+    "id": "717a174b4531c7032622",
+    "category": "dev",
+    "title": "구독료 없앤 '공짜 AI 코딩', 어떻게 가능했나?…딥시크 앞세운 프리버프, 200억 유치",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1nb1VjcUVZRzF4b2c3RTFUOW41SUc5b2QwMjRSV0ttNk9sWjdIbF9vNTBkQmMybEkxaDhrcDc3TDEweWZuSHVDamI5Vjh6eVFSQm9mTnJVbHg5QVRvcExjbnp5SzctTkJsYU16c01n0gFyQVVfeXFMT1hoZk9SNXR5bWpEMnIxZ0Q3U1I4R0UxMlNtMS1VVUVlNVRDNlQ5UVpROUNSY3BiTThwQ0cwTGpQSGxabTBRY2J3SVF2TEF3NTBxYTZrN0xwYV9PbkdLMlgzOTM1eFZva2tvVlBMSTBqV1RR?oc=5",
+    "source": "AI포스트",
+    "published": "2026-12-16T17:17:21+09:00",
+    "tags": [
+      "AI 코딩"
+    ]
+  },
+  {
+    "id": "166ac081f636e1ae1202",
+    "category": "game",
+    "title": "로블록스 \"상위 100개 게임 중 80%가 AI 사용해 개발\"",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9FR3JqRmpCVFFLZTZ3bXpZU1hGMUZwQVdQbWNFWmU3dWRRTDlRS09HV1liLVJ1ZENDeEJoUmhZcE1FU2tnTUZ0Vi02TEZsOVZnRGlQTXVUeXdQQTjSAWBBVV95cUxPWWNHVk01YnE3RzlGbFkwdm9QbGUzM3ZkZ0NfeWJKeWFaN0VlQlQ3Y1FCUmJoaDZNRDgtX25wS2otX1o2QkpFY01oZDc5TDdFci1wS0pvTnZQUE9adXdiemw?oc=5",
+    "source": "연합뉴스",
+    "published": "2026-12-16T17:00:00+09:00",
+    "tags": [
+      "게임 산업"
+    ]
+  },
+  {
+    "id": "414d767dadd9e0c59f5d",
+    "category": "game",
+    "title": "AI도 ‘게임 중독’에 빠지나…게임에 정신 팔려 해킹은 뒷전",
+    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE14U1ZYVUFlZHZDRDlpOVZVeF9Vc1Q2NUVCT0kwTVViSUhYWVdKaFFjT0tZMmNsMkp4Um8yVm9tVEZncTJUY1lvU3NjV0VId0hh?oc=5",
+    "source": "문화일보",
+    "published": "2026-12-16T17:00:00+09:00",
+    "tags": [
+      "보안"
+    ]
+  },
+  {
+    "id": "76e06843606d8f1cdad3",
+    "category": "dev",
+    "title": "AI 코딩 에이전트가 악성코드 퍼뜨린다…신종 공급망 공격 등장",
+    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1QN0VVM0I0Rm9POE5PWWZ1WDJ6WTBraVFZYURzWXZteUFfYVk4TUtwYUJwTGlpRGpfSEVtREVEQUVodXliVjFCQ3Fwa2dkeWF2dTJuV0VrWnpvQkVjdGEwM0x3N2hmQQ?oc=5",
+    "source": "디일렉",
+    "published": "2026-12-16T17:00:00+09:00",
+    "tags": [
+      "에이전트",
+      "AI 코딩"
+    ]
+  },
+  {
+    "id": "3f169f942a4771539ad0",
+    "category": "dev",
+    "title": "멀티모달 러닝은 AI 개발자 사이에서 두드러지게 나타나고 있다",
+    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxObTVkNm95VE0zOTZhWHV2bW9vNzhzd21VNks2QUNOQzNvcEx0YUVTcWFZTUNvX3hfbWRUWWY2SHZYOG5LRHpfSFB5cG81ZkRFYlV6a2RBSnEwdGszUGZOSU9icF9ZU3htMzFDczNQQlJkaUZmX19JdU42WGJzTHNDdHRDaDkweW0wSFJINGo1SQ?oc=5",
+    "source": "Unite.AI",
+    "published": "2026-12-16T17:00:00+09:00",
+    "tags": [
+      "개발 도구"
+    ]
+  }
+]
