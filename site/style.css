@@ -92,6 +92,8 @@ h2 i{font-size:18px;color:var(--blue)}
 .check h2{font-size:18px}
 .cite{gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
 .cite a{font-size:15px;color:var(--blue)}
+.references{display:grid;gap:9px}
+.cite{align-items:baseline}
 .cite small:last-child{margin-left:auto}
 .cite i{vertical-align:middle;margin-left:5px}
 .pager{gap:24px;align-items:flex-start;margin-top:26px;justify-content:space-between}

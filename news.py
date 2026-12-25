@@ -287,6 +287,7 @@ def collect():
 
 def guides():
     seen = set()
+    titles, prompts = set(), set()
     for path in sorted(Path('guides').glob('*.json')):
         for row in read_json(path):
             if not re.fullmatch(r'[a-z0-9-]+', row['id']) or row['id'] in seen:
@@ -300,13 +301,24 @@ def guides():
             for k in ('steps','tags'):
                 if not isinstance(row[k], list) or not row[k] or not all(isinstance(v,str) and v.strip() for v in row[k]):
                     raise ValueError(f'Invalid {k} in {path}')
-            yield dict(row, kind='guide', url=normalize_url(row['url']))
+            title = signature(row)
+            prompt = clean(row['prompt']).casefold()
+            if title in titles or prompt in prompts:
+                raise ValueError(f'Duplicate guide title or prompt in {path}')
+            titles.add(title)
+            prompts.add(prompt)
+            refs = []
+            for ref in row.get('references', []):
+                if not isinstance(ref['source'], str) or not ref['source'].strip():
+                    raise ValueError(f'Missing reference name in {path}')
+                refs.append(dict(source=ref['source'], url=normalize_url(ref['url'])))
+            yield dict(row, kind='guide', url=normalize_url(row['url']), references=refs)
 
 
 def build():
     out = Path('public')
     shutil.copytree('site', out, dirs_exist_ok=True)
-    notes = list(guides())
+    notes = sorted(guides(), key=lambda x: datetime.fromisoformat(x['published']), reverse=True)
     save(out / 'guides.json', notes)
     items = sorted((x for x in archive() if x.get('kind') == 'resource'),
                    key=lambda x: x['published'], reverse=True)

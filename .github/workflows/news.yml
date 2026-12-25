@@ -1,7 +1,5 @@
-name: AI News
+name: Publish AI Playbook
 on:
-  schedule:
-    - cron: '17 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -13,35 +11,26 @@ concurrency:
 permissions: {}
 
 jobs:
-  collect:
+  build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: main
-      - name: Test and collect
+          persist-credentials: false
+      - name: Validate guides and build
         run: |
           python3 -m unittest -v
-          python3 news.py collect
+          node --check site/app.js
           python3 news.py build
-      - name: Commit new articles
-        run: |
-          git add -- archive
-          if ! git diff --cached --quiet; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "news: update hourly archive"
-            git push origin HEAD:main
-          fi
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public
   deploy:
-    needs: collect
+    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

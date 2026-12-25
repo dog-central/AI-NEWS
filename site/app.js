@@ -240,7 +240,9 @@ function guide(row,root){
   const check=el('section',null,'check')
   check.append(heading('bulb','결과 확인하기'),el('p',row.check))
   const cite=el('div',null,'cite')
-  cite.append(el('small','참고 자료'),ext(row.source,row.url),el('small','가이드 작성 '+displayDate(row)))
+  const links=el('div',null,'references')
+  for(const ref of [row,...(row.references||[])])links.append(ext(ref.source,ref.url))
+  cite.append(el('small','참고 자료'),links,el('small','가이드 작성 '+displayDate(row)))
   root.append(promptBox(row),result,check,cite)
 }
 function promptBox(row){

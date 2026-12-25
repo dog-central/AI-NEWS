@@ -79,6 +79,20 @@ class NewsTests(unittest.TestCase):
             self.assertTrue(g['url'].startswith('https://'))
             self.assertGreater(len(g['prompt']), 60)
 
+    def test_guide_references_and_deduplication(self):
+        original = next(news.guides())
+        record = original | dict(references=[dict(source='Example', url='https://example.org/guide')])
+        def load(batch):
+            with patch.object(Path, 'glob', return_value=[Path('batch.json')]), patch.object(news, 'read_json', return_value=batch):
+                return list(news.guides())
+        self.assertEqual(load([record])[0]['references'], record['references'])
+        with self.assertRaises(ValueError):
+            load([record | dict(references=[dict(source='Bad', url='javascript:alert(1)')])])
+        with self.assertRaises(ValueError):
+            load([record, record | dict(id='another-guide', title='A different title')])
+        with self.assertRaises(ValueError):
+            load([record, record | dict(id='another-guide', prompt='Other prompt')])
+
     def test_record_types(self):
         with tempfile.TemporaryDirectory() as folder:
             archive = Path(folder, 'archive')
