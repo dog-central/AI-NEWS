@@ -1,0 +1,14 @@
+[
+  {
+    "id": "c53fec5d48fc8b10638d",
+    "kind": "resource",
+    "category": "dev",
+    "title": "How Prompt Tuning Improved GPT-5.5 in VS Code",
+    "url": "https://code.visualstudio.com/blogs/2026/07/06/optimizing-vscode-coding-harness-model-providers",
+    "source": "VS Code",
+    "published": "2026-07-06T09:00:00+09:00",
+    "tags": [
+      "프롬프트"
+    ]
+  }
+]

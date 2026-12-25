@@ -9,5 +9,17 @@
     "tags": [
       "에이전트"
     ]
+  },
+  {
+    "id": "22558fc1f8a2e0156124",
+    "kind": "resource",
+    "category": "dev",
+    "title": "Bridging the Frontier With Efficiency: Self-Hosting Junie Lite",
+    "url": "https://blog.jetbrains.com/ai/2026/12/bridging-the-frontier-with-efficiency-self-hosting-junie-lite/",
+    "source": "JetBrains",
+    "published": "2026-12-22T00:01:01+09:00",
+    "tags": [
+      "개발 도구"
+    ]
   }
 ]

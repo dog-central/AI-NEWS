@@ -1,0 +1,16 @@
+[
+  {
+    "id": "21517fe2bad9c4748c1b",
+    "kind": "resource",
+    "category": "game",
+    "title": "Agentic Arcade: Building playable 3D games with an agentic pipeline on AWS",
+    "url": "https://aws.amazon.com/blogs/gametech/agentic-arcade-2026/",
+    "source": "AWS for Games",
+    "published": "2026-11-28T06:45:00+09:00",
+    "tags": [
+      "프로토타입",
+      "게임 제작",
+      "에이전트"
+    ]
+  }
+]

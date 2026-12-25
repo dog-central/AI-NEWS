@@ -1,0 +1,14 @@
+[
+  {
+    "id": "da3414a9602a319dd04e",
+    "kind": "resource",
+    "category": "dev",
+    "title": "Build Tool-Calling Parsers in Rust with AI Agents",
+    "url": "https://developer.nvidia.com/blog/build-tool-calling-parsers-in-rust-with-ai-agents/",
+    "source": "NVIDIA",
+    "published": "2026-11-20T01:30:46+09:00",
+    "tags": [
+      "에이전트"
+    ]
+  }
+]

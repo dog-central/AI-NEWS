@@ -1,0 +1,14 @@
+[
+  {
+    "id": "dc18c6eb53f349e95529",
+    "kind": "resource",
+    "category": "dev",
+    "title": "Realtime prompting guide",
+    "url": "https://platform.openai.com/docs/guides/realtime-models-prompting",
+    "source": "OpenAI Developers",
+    "published": "2026-05-05T09:00:00+09:00",
+    "tags": [
+      "프롬프트"
+    ]
+  }
+]

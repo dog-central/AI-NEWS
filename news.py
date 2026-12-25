@@ -1,4 +1,4 @@
-"""Collect AI news and build a static archive. Python 3.11+, standard library."""
+"""Collect practical references and publish AI guides. Python 3.11+."""
 import hashlib
 import html
 import json
@@ -19,43 +19,37 @@ KST = timezone(timedelta(hours=9))
 BASE = 'https://dog-central.github.io/AI-NEWS/'
 ARCHIVE = Path('archive')
 CATEGORIES = {'game': '게임', 'dev': '개발'}
-AI = r'(?<![a-z])ai(?![a-z])|인공지능|생성형|gpt|codex|코덱스|copilot|코파일럿|클로드|claude|gemini|제미나이|LLM|딥러닝|머신러닝|cursor|커서 AI|anthropic|앤트로픽'
-GAME = r'게임|게이머|게이밍|넥슨|엔씨소프트|크래프톤|넷마블|스팀|로블록스|언리얼|유니티|NPC|\bgam(e|ing)|unreal engine|roblox'
-DEV = r'개발자|소프트웨어|프로그래밍|프로그램 개발|앱 개발|웹 개발|코딩|코드|오픈소스|깃허브|에이전트|코덱스|개발 도구|터미널|SDK|API|MCP|IDE\b|coding|coder|github|copilot|cursor|claude code|codex|developer|agentic|agent sdk|cli\b|vscode'
+AI = (r'\bAI\b|artificial intelligence|generative|GPT|LLM|claude|codex|copilot|gemini|cursor|'
+      r'\bagents?\b|agentic|prompt|machine learning|rag pipeline|kiro|amazon bedrock|fine.tun|'
+      r'neural rendering|inference|nemotron|pytorch|gemma|junie|transformers|diffusion model')
+GAME = r'\bgames?\b|gameplay|gaming|game dev|unreal engine|roblox|\bnpc|unity engine|playtesting'
+METHOD = (r'\bhow (to|we|i)\b|tutorial|walkthrough|step.by.step|best practices|tips for|skills .* use|'
+          r'lessons learned|\bguide\b|quickstart|checklist|hands.on|field notes|self.hosting|'
+          r'\b(build|building|modernizing|debugging|integrating|optimizing|evaluating|orchestrating|'
+          r'tune|tuning|fine.tune|fine.tuning|prototyping|using|playtesting|migrating|customize)\b')
+SKIP = (r'announcing|introducing|what.s new|webinar|conference|bootcamp|sponsored|training course|'
+        r'certification|livestream|partnership|raising|funding|\blaunches\b|new features|availability report')
 RULES = {
-    'Claude': r'클로드|claude|앤트로픽|anthropic',
-    'OpenAI': r'오픈AI|오픈에이아이|openai|gpt|codex|코덱스',
-    'Gemini': r'gemini|제미나이',
-    'Copilot': r'copilot|코파일럿',
-    'GitHub': r'깃허브|github',
-    '크래프톤': '크래프톤|krafton',
-    '넥슨': '넥슨|nexon',
-    'NVIDIA': '엔비디아|nvidia|DLSS',
-    '게임 개발': '게임 개발|게임 제작|게임 만들|게임 디자인|게임 엔진|게임개발|유니티|언리얼|game dev',
-    'NPC': 'NPC|CPC|게임 캐릭터',
-    '그래픽': '그래픽|렌더링|이미지|아트|일러스트|DLSS|3D',
-    '에이전트': '에이전트|agent',
-    'AI 코딩': '코딩|코드|coding|codex|코덱스|cursor|claude code|copilot',
-    '오픈소스': '오픈소스|오픈 소스|open.source',
-    '보안': '보안|취약|해킹|security',
-    '생성형 AI': '생성형|생성 AI|생성AI|generative',
-    'API': r'API|SDK|MCP',
-    '자동화': '자동화|automation',
+    '프롬프트': 'prompt', '코드 리뷰': 'review', '평가': r'eval|benchmark|test',
+    '플레이테스트': 'playtest', '프로토타입': 'prototyp|playable',
+    '게임 제작': r'\bgames?\b|game dev|gameplay|unreal engine|unity engine|playtest',
+    'Copilot': 'copilot', 'Codex': 'codex', 'Gemini': 'gemini', 'Claude': 'claude',
+    '에이전트': 'agent', '검색': r'search|\bRAG\b', '모델 학습': 'fine.tun|training|pytorch',
+    '최적화': 'optim|latency|faster|inference', '자동화': 'automation|workflow',
+    '음성': 'voice|audio|transcription', 'API': r'API|SDK|MCP',
 }
 
-
-def search(query):
-    return 'https://news.google.com/rss/search?' + urlencode({
-        'q': query + ' when:30d', 'hl': 'ko', 'gl': 'KR', 'ceid': 'KR:ko'})
-
-
 FEEDS = [
-    ('게임메카', 'https://www.gamemeca.com/rss.php', 'game'),
-    ('GitHub', 'https://github.blog/changelog/feed/', 'dev'),
-    ('GeekNews', 'https://news.hada.io/rss/news', None),
-    ('게임 검색', search('게임 AI'), None),
-    ('코딩 검색', search('AI 코딩'), None),
-    ('개발 도구 검색', search('AI 개발자 도구'), None),
+    ('OpenAI Developers', 'https://developers.openai.com/rss.xml', 'dev'),
+    ('OpenAI', 'https://openai.com/news/rss.xml', 'game'),
+    ('AWS for Games', 'https://aws.amazon.com/blogs/gametech/feed/', 'game'),
+    ('Game Developer', 'https://www.gamedeveloper.com/rss.xml', 'game'),
+    ('GitHub Blog', 'https://github.blog/feed/', 'dev'),
+    ('Simon Willison', 'https://simonwillison.net/atom/everything/', 'dev'),
+    ('JetBrains', 'https://blog.jetbrains.com/ai/feed/', 'dev'),
+    ('VS Code', 'https://code.visualstudio.com/feed.xml', 'dev'),
+    ('NVIDIA', 'https://developer.nvidia.com/blog/feed/', 'dev'),
+    ('Hugging Face', 'https://huggingface.co/blog/feed.xml', 'dev'),
 ]
 
 
@@ -74,23 +68,31 @@ def parse_feed(data, source, category):
         raise ValueError('No RSS or Atom entries')
     for node in entries:
         title = clean(node.findtext('title') or '')
-        publisher = clean(node.findtext('source') or source)
+        publisher = source
         title = title.removesuffix(' - ' + publisher).strip()
-        link = node.find('link')
+        link = next((l for l in node.findall('link') if l.get('rel', 'alternate') == 'alternate'), None)
         if link is None:
             continue
         url = link.get('href') or link.text or ''
         date = node.findtext('pubDate') or node.findtext('published') or node.findtext('updated')
-        if not date or not re.search(AI, title, re.I):
+        if not date or re.search(SKIP, title, re.I):
             continue
-        if re.search(r'아시안게임|올림픽|게임 ?체인저|무료 교육|수강생|참가자 모집|부트캠프 모집|주가 전망|치킨 ?게임|파워.? 게임|슈퍼AI코딩|의료 코딩|특강|코딩 블록', title):
+        if source in ('NVIDIA', 'Hugging Face') and not re.search(
+                r'\bagents?\b|coding|code |prompt|game|3D generation|structured output|tool.calling',title,re.I):
             continue
-        if category == 'game' or re.search(GAME, title, re.I):
-            section = 'game'
-        elif category == 'dev' or re.search(DEV, title, re.I):
-            section = 'dev'
+        if re.search(r'robot|physical ai|supply chain|(?:AI )?factor(?:y|ies)|protein|biomed|healthcare',title,re.I):
+            continue
+        game = bool(re.search(GAME, title, re.I))
+        # OpenAI's broad feed is only for game projects. Its developer feed covers coding.
+        if source == 'OpenAI':
+            if not game or not re.search(r'game development|prototyping games|build.*game', title, re.I):
+                continue
         else:
-            continue
+            if not re.search(METHOD, title, re.I):
+                continue
+            if source != 'OpenAI Developers' and not re.search(AI, title, re.I):
+                continue
+        section = 'game' if game or category == 'game' else 'dev'
         yield dict(title=title, source=publisher, url=url, published=date, category=section)
 
 
@@ -137,7 +139,7 @@ def story(raw, now):
     auto = [tag for tag, rule in RULES.items() if re.search(rule, title, re.I)]
     labels = list(dict.fromkeys([clean(t) for t in tags] + auto))[:4]
     key = hashlib.sha256(url.encode()).hexdigest()[:20]
-    return dict(id=key, category=category, title=title, url=url, source=source,
+    return dict(id=key, kind='resource', category=category, title=title, url=url, source=source,
                 published=dt.astimezone(KST).isoformat(timespec='seconds'),
                 tags=labels or ['게임 산업' if category == 'game' else '개발 도구'])
 
@@ -173,7 +175,7 @@ def similar(current, prior):
     previous, terms, other, older = prior
     if section != other or (versions and older and versions.isdisjoint(older)):
         return False
-    overlap = words & terms
+    overlap = (words & terms) - {'말로','만든다','최대'}
     if len(grams) >= 10 and 2 * len(grams & previous) >= .59 * (len(grams) + len(previous)):
         return True
     # Shared names, quantities or phrases can survive a rewritten headline.
@@ -253,7 +255,9 @@ def inbox(now, directory=Path('inbox')):
             continue
         for i, raw in enumerate(batch):
             try:
-                yield story(raw, now)
+                item = story(raw, now)
+                if raw.get('kind') == 'resource' or re.search(METHOD, item['title'], re.I):
+                    yield item
             except (AttributeError, TypeError, KeyError, ValueError, OverflowError):
                 print(f'::warning::Skipping invalid story {i+1} in {path.name!r}')
 
@@ -268,43 +272,76 @@ def collect():
             raise RuntimeError('All feeds unavailable')
         print('::warning::All RSS feeds unavailable')
     for batch in batches:
+        # Limit backfill per publisher while retaining evergreen tutorials.
+        valid = []
         for raw in batch or []:
             try:
                 item = story(raw, now)
             except (TypeError, ValueError, OverflowError):
                 continue
-            if datetime.fromisoformat(item['published']) >= now - timedelta(days=31):
-                candidates.append(item)
-    print('New stories:', merge(candidates))
+            if datetime.fromisoformat(item['published']) >= now - timedelta(days=365):
+                valid.append(item)
+        candidates.extend(sorted(valid, key=lambda i: i['published'], reverse=True)[:15])
+    print('New resources:', merge(candidates))
+
+
+def guides():
+    seen = set()
+    for path in sorted(Path('guides').glob('*.json')):
+        for row in read_json(path):
+            if not re.fullmatch(r'[a-z0-9-]+', row['id']) or row['id'] in seen:
+                raise ValueError(f'Invalid or duplicate guide ID in {path}')
+            seen.add(row['id'])
+            if row['category'] not in CATEGORIES or not datetime.fromisoformat(row['published']).tzinfo:
+                raise ValueError(f'Invalid category or date in {path}')
+            for k in ('title','intro','prompt','sample','check','source'):
+                if not isinstance(row[k], str) or not row[k].strip():
+                    raise ValueError(f'Missing {k} in {path}')
+            for k in ('steps','tags'):
+                if not isinstance(row[k], list) or not row[k] or not all(isinstance(v,str) and v.strip() for v in row[k]):
+                    raise ValueError(f'Invalid {k} in {path}')
+            yield dict(row, kind='guide', url=normalize_url(row['url']))
 
 
 def build():
     out = Path('public')
     shutil.copytree('site', out, dirs_exist_ok=True)
-    items = sorted(archive(), key=lambda x: x['published'], reverse=True)
+    notes = list(guides())
+    save(out / 'guides.json', notes)
+    items = sorted((x for x in archive() if x.get('kind') == 'resource'),
+                   key=lambda x: x['published'], reverse=True)
+    annotations = read_json(Path('annotations.json'))
+    for item in items:
+        if entry := annotations.get(item['id']):
+            item['original'] = item['title']
+            item['title'] = entry['title']
+            item['tip'] = entry['tip']
     days = defaultdict(list)
     for item in items:
         days[item['published'][:10]].append(item)
     for day, rows in days.items():
-        save(out / 'data' / (day + '.json'), rows)
+        save(out / 'resources' / (day + '.json'), rows)
     save(out / 'index.json', dict(updated=datetime.now(KST).isoformat(timespec='minutes'),
                                   categories=CATEGORIES, days={d: len(rows) for d, rows in days.items()}))
     save(out / 'recent.json', items[:100])
+    save(out / 'library.json', items)
     rss = ET.Element('rss', version='2.0')
     channel = ET.SubElement(rss, 'channel')
-    ET.SubElement(channel, 'title').text = 'AI NEWS · 게임과 개발'
+    ET.SubElement(channel, 'title').text = 'AI 활용 노트 · 게임과 개발'
     ET.SubElement(channel, 'link').text = BASE
-    ET.SubElement(channel, 'description').text = '게임과 개발 분야의 AI 소식'
-    for item in items[:50]:
+    ET.SubElement(channel, 'description').text = 'AI 활용 가이드와 실전 참고 자료'
+    for item in sorted(notes + items, key=lambda x: x['published'], reverse=True)[:50]:
         row = ET.SubElement(channel, 'item')
-        ET.SubElement(row, 'title').text = item['title'] + ' · ' + item['source']
-        ET.SubElement(row, 'link').text = item['url']
+        ET.SubElement(row, 'title').text = item['title']
+        is_guide = item['kind'] == 'guide'
+        ET.SubElement(row, 'link').text = BASE+'#guide/'+item['id'] if is_guide else item['url']
+        ET.SubElement(row, 'description').text = item['intro'] if is_guide else item['source']
         ET.SubElement(row, 'guid', isPermaLink='false').text = item['id']
         ET.SubElement(row, 'pubDate').text = format_datetime(datetime.fromisoformat(item['published']))
         for tag in [CATEGORIES[item['category']], *item['tags']]:
             ET.SubElement(row, 'category').text = tag
     ET.ElementTree(rss).write(out / 'feed.xml', encoding='utf-8', xml_declaration=True)
-    print(f'{len(items)} stories, {len(days)} days')
+    print(f'{len(notes)} guides, {len(items)} resources, {len(days)} days')
 
 
 if __name__ == '__main__':

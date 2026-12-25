@@ -38,7 +38,8 @@ class NewsTests(unittest.TestCase):
 
     def test_shared_inbox(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(news, 'ARCHIVE', Path(folder)):
-            batch = [None, {}, self.raw, self.raw | dict(url='https://example.org/b')]
+            guide = self.raw | dict(title='How to use Codex 1.0 for developers')
+            batch = [None, {}, self.raw, guide, guide | dict(url='https://example.org/b')]
             news.save(Path(folder, 'batch.json'), batch)
             with patch('builtins.print') as warn:
                 rows = list(news.inbox(self.now, Path(folder)))
@@ -54,13 +55,36 @@ class NewsTests(unittest.TestCase):
                 self.item(**bad)
 
     def test_rss_and_atom(self):
-        data = """<rss><channel><item><title>게임 AI 캐릭터 도입 - 매체</title><source>매체</source>
+        data = """<rss><channel><item><title>How to build AI game characters</title>
           <link>https://example.com</link><pubDate>Tue, 30 Dec 2025 12:00:00 GMT</pubDate>
-          </item><item><title>치킨 게임 AI 경쟁</title><pubDate>today</pubDate><link>x</link></item>
+          </item><item><title>AI game engine released</title><pubDate>today</pubDate><link>x</link></item>
+          <item><title>Webinar: how to build games with AI</title><pubDate>today</pubDate><link>x</link></item>
+          <item><title>How to build a game</title><pubDate>today</pubDate><link>x</link></item>
           </channel></rss>"""
         rows = list(news.parse_feed(data.encode(), 'search', None))
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]['category'], 'game')
-        self.assertEqual(rows[0]['title'], '게임 AI 캐릭터 도입')
-        atom = b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>AI coding</title><link href="https://example.com/"/><updated>2025-12-31T15:00:00Z</updated></entry></feed>'
-        self.assertEqual(next(news.parse_feed(atom,'Test',None))['category'], 'dev')
+        self.assertEqual(rows[0]['title'], 'How to build AI game characters')
+        atom = b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>AI coding guide</title><link rel="self" href="https://example.com/feed"/><link href="https://example.com/"/><updated>2025-12-31T15:00:00Z</updated></entry></feed>'
+        entry = next(news.parse_feed(atom,'Test',None))
+        self.assertEqual(entry['category'], 'dev')
+        self.assertEqual(entry['url'], 'https://example.com/')
+
+    def test_guide_content(self):
+        guides = list(news.guides())
+        self.assertEqual({g['category'] for g in guides}, set(news.CATEGORIES))
+        for g in guides:
+            self.assertGreaterEqual(len(g['steps']), 2)
+            self.assertTrue(all('|' in step for step in g['steps']))
+            self.assertTrue(g['url'].startswith('https://'))
+            self.assertGreater(len(g['prompt']), 60)
+
+    def test_record_types(self):
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder, 'archive')
+            rows = [self.item(), self.item(url='https://example.org/old', title='Past news')]
+            del rows[1]['kind']
+            with patch.object(news, 'ARCHIVE', archive):
+                news.merge(rows)
+                self.assertEqual(len(list(news.archive())), 2)
+                self.assertEqual(len([x for x in news.archive() if x.get('kind')=='resource']), 1)

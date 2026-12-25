@@ -1,5 +1,17 @@
 [
   {
+    "id": "7686e777aa8296aa1571",
+    "kind": "resource",
+    "category": "game",
+    "title": "The next generation of game development",
+    "url": "https://openai.com/index/next-generation-game-development",
+    "source": "OpenAI",
+    "published": "2026-12-21T14:44:00+09:00",
+    "tags": [
+      "게임 제작"
+    ]
+  },
+  {
     "id": "bf627561a64bb6b6cf88",
     "category": "game",
     "title": "AI발 ‘칩플레이션’, 게임기에도 불똥…K-게임, 수익성 확보 고심",

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "819f2bb8e324e5e7f3ab",
+    "kind": "resource",
+    "category": "dev",
+    "title": "Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems",
+    "url": "https://huggingface.co/blog/training-swarms",
+    "source": "Hugging Face",
+    "published": "2026-11-26T09:00:00+09:00",
+    "tags": [
+      "평가",
+      "에이전트"
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "edaed740a369273314dc",
+    "kind": "resource",
+    "category": "dev",
+    "title": "Evaluating agents entirely on the Hub",
+    "url": "https://huggingface.co/blog/agent-evals-on-the-hub",
+    "source": "Hugging Face",
+    "published": "2026-11-28T09:00:00+09:00",
+    "tags": [
+      "평가",
+      "에이전트"
+    ]
+  }
+]

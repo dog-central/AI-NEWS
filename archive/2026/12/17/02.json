@@ -1,0 +1,15 @@
+[
+  {
+    "id": "8b3ae0f2ad6b956884fe",
+    "kind": "resource",
+    "category": "dev",
+    "title": "How to use evals to make GitHub Copilot more effective",
+    "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+    "source": "GitHub Blog",
+    "published": "2026-12-17T02:31:44+09:00",
+    "tags": [
+      "평가",
+      "Copilot"
+    ]
+  }
+]

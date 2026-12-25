@@ -9,5 +9,17 @@
     "tags": [
       "AI 코딩"
     ]
+  },
+  {
+    "id": "403dd5b01954bd013cfb",
+    "kind": "resource",
+    "category": "dev",
+    "title": "Building a RAG Pipeline for Semantic Code Search: A Developer Diary and Field Notes",
+    "url": "https://blog.jetbrains.com/ai/2026/12/building-a-rag-pipeline-for-semantic-code-search-a-developer-diary-and-field-notes-2/",
+    "source": "JetBrains",
+    "published": "2026-12-10T19:24:27+09:00",
+    "tags": [
+      "검색"
+    ]
   }
 ]

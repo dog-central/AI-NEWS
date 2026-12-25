@@ -1,0 +1,14 @@
+[
+  {
+    "id": "cbda9238a3684b28e47a",
+    "kind": "resource",
+    "category": "dev",
+    "title": "The Definitive Fine-Tuning Guide for 3D Generation Models",
+    "url": "https://huggingface.co/blog/3d-lora-finetuning",
+    "source": "Hugging Face",
+    "published": "2026-11-12T09:00:00+09:00",
+    "tags": [
+      "모델 학습"
+    ]
+  }
+]

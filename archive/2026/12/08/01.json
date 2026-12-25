@@ -1,0 +1,28 @@
+[
+  {
+    "id": "5f94db1fffda2a133e05",
+    "kind": "resource",
+    "category": "game",
+    "title": "Scale your game playtesting and protect your IP with Amazon GameLift Streams and Amazon Bedrock",
+    "url": "https://aws.amazon.com/blogs/gametech/scale-your-game-playtesting-and-protect-your-ip-with-amazon-gamelift-streams-and-amazon-bedrock/",
+    "source": "AWS for Games",
+    "published": "2026-12-08T01:39:31+09:00",
+    "tags": [
+      "평가",
+      "플레이테스트",
+      "게임 제작"
+    ]
+  },
+  {
+    "id": "5d3382548fbe1955f4f9",
+    "kind": "resource",
+    "category": "game",
+    "title": "From zero to game dev hero using Kiro",
+    "url": "https://aws.amazon.com/blogs/gametech/from-zero-to-game-dev-hero-using-kiro/",
+    "source": "AWS for Games",
+    "published": "2026-12-08T01:32:21+09:00",
+    "tags": [
+      "게임 제작"
+    ]
+  }
+]

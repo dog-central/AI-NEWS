@@ -1,0 +1,15 @@
+[
+  {
+    "id": "66c986fd6df2ffb98de1",
+    "kind": "resource",
+    "category": "dev",
+    "title": "Codex Prompting Guide",
+    "url": "https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide/",
+    "source": "OpenAI Developers",
+    "published": "2026-02-25T09:00:00+09:00",
+    "tags": [
+      "프롬프트",
+      "Codex"
+    ]
+  }
+]

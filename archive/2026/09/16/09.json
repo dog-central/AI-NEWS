@@ -1,0 +1,14 @@
+[
+  {
+    "id": "636b7671bfd5d0995864",
+    "kind": "resource",
+    "category": "dev",
+    "title": "Building the new GitHub Copilot Inline Suggestions Model: Part One",
+    "url": "https://code.visualstudio.com/blogs/2026/09/16/building-the-github-copilot-inline-suggestions-model-part-one",
+    "source": "VS Code",
+    "published": "2026-09-16T09:00:00+09:00",
+    "tags": [
+      "Copilot"
+    ]
+  }
+]

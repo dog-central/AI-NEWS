@@ -1,185 +1,81 @@
-// Pixel skyline, drawn on a fixed grid so the skyline stays sharp at any width.
-const canvas = document.querySelector('canvas')
-const ctx = canvas.getContext('2d')
-function box(x,y,w,h,color) {
-  ctx.fillStyle=color
-  ctx.fillRect(x,y,w,h)
-}
-let seed=730
-const random = n => (seed=seed*16807%2147483647)%n
-const sky = ctx.createLinearGradient(0,0,0,60)
-sky.addColorStop(0,'#9ac9ff')
-sky.addColorStop(1,'#e0f2ff')
-box(0,0,320,60,sky)
-function cloud(x,y,w) {
-  for (let i=0;i<w;i+=4) {
-    let h=Math.floor(Math.sin(Math.PI*i/w)*5)+random(4)+1
-    box(x+i,y-h,5,h,'#f4fbff')
-    box(x+i,y-1-random(2),5,3,'#d7edff')
+// A small pixel illustration beside each guide. One canvas unit is one pixel.
+function illustration(note) {
+  const canvas = document.createElement('canvas')
+  canvas.width = 82
+  canvas.height = 58
+  canvas.setAttribute('aria-hidden','true')
+  const c = canvas.getContext('2d')
+  const dev = note.category === 'dev'
+  const ink = '#262840'
+  const colors = {
+    k:ink,w:'#fffdf0',f:'#ffd399',a:'#fba957',o:'#dc743b',r:'#e94e64',s:'#a04442',
+    g:'#248569',l:'#7fd061',m:'#b6ec8d',t:'#56c897',y:'#ffe075',v:'#9860ce',b:'#5250a4',
+    d:'#454a79',h:'#a5b8ec',u:'#708ada',e:'#e1edff',p:'#f585ab',x:'#784032',j:'#443040'
   }
-  box(x-4,y, w+10,1,'#f4fbff')
-}
-for(const c of [[119,17,32],[175,9,25],[220,23,33],[289,13,23],[146,32,43],[198,25,15],[270,34,40],[77,44,45]]) cloud(...c)
-for (const x of [167,177,204,290]) {
-  const y=random(17)+6
-  box(x,y,1,1,'#405c94')
-  box(x+1,y+1,1,1,'#405c94')
-  box(x+2,y,1,1,'#405c94')
-}
-for(let i=0;i<2;i++){
-  let x=58
-  while(x<320){
-    const w=random(10)+5
-    const h=random(i?16:19)+ (i?5:11)
-    const y=61-h+Math.max(0,Math.floor((154-x)/4))
-    const main=i?'#6795d5':'#a2c3f2', shade=i?'#517bc4':'#8db1eb'
-    box(x,y,w,h,main)
-    box(x+w-3,y,3,h,shade)
-    if(random(2)) box(x+2,y-2,3,2,shade)
-    for(let a=x+1;a<x+w-3;a+=3) for(let b=y+2;b<58;b+=3)
-      if(random(4)) box(a,b,2,1,i?'#accffa':'#c4ddff')
-    x+=w+random(3)
+  if(['map','playtest','balance'].includes(note.icon)) Object.assign(colors,{g:'#345898',l:'#66a7ee',m:'#abdbff',t:'#4e80d1'})
+  function rect(x,y,w,h,color) {
+    c.fillStyle=colors[color]||color
+    c.fillRect(x,y,w,h)
   }
-}
-// Radio mast
-box(194,15,1,24,'#5b79bd')
-box(193,24,3,18,'#829cdd')
-box(192,22,5,4,'#5272b3')
-box(191,23,7,2,'#6991d8')
-box(193,17,3,4,'#e1efff')
-box(193,18,3,1,'#f08b8b')
-box(194,13,1,3,'#f86976')
-for(let x=100;x<320;x+=3){
-  const y=49+random(6)+Math.max(0,Math.floor((166-x)/6))
-  box(x,y,6,15,'#35668b')
-  box(x,y-1,4,5,'#3fa398')
-  box(x+1,y-2,3,2,'#79c694')
-  box(x+random(5),y+3,2,1,'#68bba4')
-}
-const ink='#232343'
-for (let j=0;j<2;j++) {
-  for(let x=275;x<322;x++) {
-    const y=Math.floor(19+(x-304)*-.13-(x-304)**2*.006+j*3)
-    box(x,y,1,1,ink)
+  function sprite(x,y,lines) {
+    lines.forEach((line,i)=>[...line].forEach((key,j)=>{
+      if(colors[key]) rect(x+j,y+i,1,1,key)
+    }))
   }
-}
-box(304,12,2,40,ink)
-box(300,16,10,1,ink)
-box(301,14,1,2,ink)
-box(308,14,1,2,ink)
-box(303,23,4,4,'#434376')
-box(181,54,139,6,ink)
-box(181,55,139,2,'#9087d8')
-box(185,58,135,2,'#484583')
-for(let i=196;i<320;i+=14) box(i,55,1,2,ink)
-const colors={k:ink,o:'#f9a448',y:'#ffcd69',w:'#fff7e8',s:'#f0d7bb',r:'#ee8260',
-  b:'#5244ac',p:'#8170ed',l:'#afa5ff',d:'#393760',h:'#dee4ff',g:'#969ecc',t:'#ec6887'}
-function pixel(x,y,lines){
-  lines.trim().split('\n').forEach((line,j)=>[...line.trim()].forEach((key,i)=>{
-    if(colors[key]) box(x+i,y+j,1,1,colors[key])
-  }))
-}
-// Curled tail and hoodie
-pixel(268,36,`
-       .......kkkkkkkk
-       .....kkwwwwwwwwkk
-       ....kwwwwwwwwwwwk
-       ...kwwwwooooowwwwk
-       ...kwwwooyyyoowwwk
-       ...kowoookkkkoyyok
-       ...koyook...kooyok
-       ....koook...kooook
-       .....kkkk..kooyok
-       ..........kooyook
-       .........kooyook
-       ......kkkooyoook
-       ....kkoyyyooook
-       ..kkyyyooooook
-       .kyyoooooookk
-       .kkkkkkkkkk
-`)
-pixel(238,34,`
-       ........kkkkkkkkkkkkkkkkkkk
-       ......kkllllpppppppppppplllkk
-       .....klplllllppppppppppppppllk
-       ....klpppppppppppppppppppppplk
-       ...klppbbpppppppppppppppppppbk
-       ...kbbbppbbbbbbbbbbbbbbbbbbbk
-       ....kkkpppppppppppppppppppkk
-       ....kppplppppppppppbbppppppbk
-       ...kppplppppppppppbbpppppppbk
-       ..kppplppppppppppbbpppppppppbk
-       .kppppppppppppppbbppppppppppbk
-       kppppppppppppppkbpppppppppppbk
-       kbbpppppppppppkbppppppppppppbk
-       kbbpppppppppppkbppppppppppppbk
-       kbbbppppppppppkbbbbbbbbbbbbbbk
-       kbbbppppppppppkbbbbbbbbbbbbbbk
-       kbbbbbbbbbbbbbbbbbbbbbbbbbbbk
-       kbbbbbbbbbbbbbbbbbbbbbbbbbbbk
-       kkkkkkkkkkkkkkkkkkkkkkkkkkkkk
-`)
-// Headphones and ears
-pixel(232,5,`
-       ................kkkkkkkkkkkk
-       .............kkkddddddddddddkkk
-       ......kkk..kkddllllllllllllldddkk...kkk
-       .....kyyykkddlkkkkkkkkkkkkkkkllddkkkyyk
-       .....kyyyykdkk...............kkldkyyyyk
-       ....kyyyyyyk...................kkyyyyoyk
-       ....kyooyyyykkkkkkkkkkkkkkkkkkkyyyyoook
-       ....kyorrooyyyyyyyyyyyyyyyyyyyyyyyorrok
-       ....kyorrryyyyyyyyyyyyyyyyyyyyyyyorrrok
-       ....kyorroyyyyyyyyyyyyyyyyyyyyyyyorrrok
-       ....kyooyyyyyyyyyyyyyyyyyyyyyyyyyyooook
-       ....koyyyyyyyyyyyyyyyyyyyyyyyyyyyyyooook
-       ...koyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyookk
-       ..koyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyookdk
-       ..kyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyoookdk
-       .kyyyyyywwwyyyyyyyyywwwyyyyyyyyyyyoookkkk
-       .kyyyyywwwwyyyyyyyyywwwwyyyyyyyyyookkdddk
-       kyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyokdllllkk
-       kyyyyyyykkkyyyyyyyyyykkkyyyyyyyyokdlpppppdk
-       koyyyyyykwkyyyyyyyyyykwkyyyyyyyyokdppbbppdk
-       koyyyyyykkkyyyyyyyyyykkkyyyyyyyyokdpbbbbpdk
-       kowwwyyykkkyywwwwyyyykkkyyywwwwwokdpbllbpdk
-       kwwwrryyyyywwwwwwwwyyyyyrrrwwwwwskdpbllbpdk
-       kwwrrrrwwwwwkkkkkkwwwwwrrrrrwwwwskdpbbbbpdk
-       kwwwwwwwwwwwkkkkkkwwwwwwwwwwwwwwskdppbbppdk
-       kwwwwwwwwwwwwkkkkwwwwwwwwwwwwwwwsskdlpppdk
-       .kwwwwwwwwwwwwkkwwwwwwwwwwwwwwwwsskkddddk
-       .kwwwwwwwwkwwwkkwwwkwwwwwwwwwwwsssskkkkk
-       ..kwwwwwwwwkkkkkkkkwwwwwwwwwwwsssssk
-       ...kwwwwwwwwwwkkttkwwwwwwwwwwsssssk
-       ....kkwwwwwwwwktttkwwwwwwwsssssskk
-       ......kkkwwwwwkkkkwwwwwsssssskkk
-       .........kkkwwwwwwsssssssskkk
-       ............kkkkkkkkkkkkkk
-`)
-// Laptop
-for(let i=0;i<18;i++) {
-  const x=214+Math.floor(i/3)
-  box(x,35+i,30,1,ink)
-  if(i>0) {
-    box(x+1,35+i,27,1,i===1?'#f9faff':'#c3cbee')
-    box(x+28,35+i,1,1,'#747fb7')
-    if (i<14) box(x+1,35+i,15-i,1,'#dce5ff')
+  rect(8,51,64,2,'#dfe8fa')
+  rect(15,53,51,1,'#ecf0ff')
+  for(const [x,y] of [[6,31],[11,13],[48,6],[72,34],[58,28]]) {
+    rect(x,y,1,5,'#f4b42f');rect(x-2,y+2,5,1,'#f4b42f')
   }
-}
-box(220,51,40,1,ink)
-box(221,52,38,1,'#9194bf')
-box(221,53,38,1,ink)
-pixel(228,41,`
-      ...pp.
-      .p.pp.p
-      .p....p
-      ...pp..
-      ..pppp.
-      .pppppp
-      .pppppp
-`)
-for(const [x,y] of [[211,19],[287,28],[222,9],[158,25]]) {
-  box(x,y,1,5,'white')
-  box(x-2,y+2,5,1,'white')
-  box(x-1,y+1,3,3,'white')
+  const leaf=['....gg....','...gltg...','gg.gltg.gg','glggtggglg','.glgtgltg.','..gggggg..']
+  sprite(3,45,leaf)
+  sprite(69,45,leaf)
+  if(dev){
+    sprite(17,14,[
+      '...........kkk','..........krrrk','..........krrrk','...........kkk','............k',
+      '....kkkkkkkkkkkkkkkkkk','...khwwwwwwwwwwwwwwwhek','..khweeeeeeeeeeeeeeeehhk',
+      '..kwekkkkkkkkkkkkkkkkehk','..kekddddddddddddddddkhk','kkkekddkkkddddddkkkddkhkkk',
+      'kukekddktkddddddktkddkhkuk','kukekddkmkddddddkmkddkhkuk','kukekddkkkddddddkkkddkhkuk',
+      'kukekddddddddddddddddkhkuk','kkkekdddddkddddkdddddkhkkk','..kekddddddkkkkddddddkhk',
+      '..khekkkkkkkkkkkkkkkkehk','..khheeeeeeeeeeeeeeehhuk','...kukhhhhhhhhhhhhhhuuk',
+      '....kkkkkkkkkkkkkkkkkk','.........kddddddk','......kkkkkkkkkkkkkk','....kkhhheeeeeeheeuhkk',
+      '...khhekkwwwwwwwwkkhhuk','...kheukehhhhhhhhkuhhuuk','...kuukkhhhhhhhhhuukkuuk'])
+  } else {
+    sprite(16,9,[
+      '...........kkkkkkkkk','........kkkmllllllllkk','.......kmlllllttttttttkk',
+      '......kmllttttttggggttttk','.....kmlttttttgggggtttlttk','....kmlttttgggggttllllllttk',
+      '...kmltttggggttlmmmmmmlllttk','...kltttgggtlmkkkkkkkkmmlltk','..kllttgggtlkkxooooooxkkmlltk',
+      '..kltttggtlkxooaaaoooooxkmltk','..kltttggtkxoaaaxoooxoooxkltk','..kltttgtkxoaaaxffoxffaooxktk',
+      '.klltttgtkxaoaxfffxffffaoxktk','.klttttgkxoaxfffffffffffaxktk','.klgtttgkxxffkkffffffkkffxktk',
+      '.klgttttgkxffkkffffffkkffxkgk','kltggtttgkxffkkffffffkkffxkgk','kltgggttgkxafppffffffppfaxkgk',
+      'ktgggggtgkxafffffkkfffffaxkgk','kggggggtgkxxaffffffffffaxkkgk','.kkkkgggtkxoxaaaaaaaaaaxokkk',
+      '.....kkgkkxooxkkkkkkkkxook','.......kkxoooxgllllllgxoooxk','......kltkkxxkttggggttkxxkltk',
+      '.....klttttktttgkyykgtttkttttk','....klttggtktttgywwygtttktggttk',
+      '....kltgtgtktttgkyykgtttktgtgtk','....ktgggggkkkkkkkkkkkkkkgggggk'])
+  }
+  rect(12,37,55,15,'k')
+  rect(13,38,53,3,'a');rect(13,38,53,1,'y')
+  rect(14,42,51,9,'x');rect(16,43,47,7,'o')
+  for(let x=16;x<64;x+=7){rect(x,43,1,7,'x');rect(x+1,43,1,7,'a');rect(x+4,44,1,1,'x')}
+  rect(13,49,53,2,'x')
+  if(dev){
+    for(let i=0;i<17;i++){
+      rect(41-Math.floor(i/4),22+i,25,1,'k')
+      if(i&&i<16) rect(42-Math.floor(i/4),22+i,23,1,i===1?'h':'d')
+    }
+    sprite(47,28,['.t...t.','t.....t','.t...t.'])
+    rect(31,38,32,1,'k')
+  }else{
+    for(const [x,y,col] of [[8,28,'v'],[46,29,'r'],[58,27,'t']]){
+      sprite(x,y,['...kkk...','..kaaak..','..kkkkk..','...kwk...','..kwehk..','.kwweehk.','kwwvvvvek','kwvvvvvhk','khvvvvvhk','.kkkkkkk.'].map(l=>l.replaceAll('v',col)))
+    }
+    sprite(28,33,['.kkkkk.....kkkkk.','kafffak...kafffak','kfafafk...kfafafk','.kkkkk.....kkkkk.'])
+  }
+  const bubble=['..kkkkkkkkkkkkkkkkkkkkk.','.kwwwwwwwwwwwwwwwwwwwwwk','kwwwwwwwwwwwwwwwwwwwwwwk',
+    'kwwwwwwwwwwwwwwwwwwwwwwk','kwwwwwwwwwwwwwwwwwwwwwwk',
+    'kwwwwkkkwwwkkkwwwkkkwwwk','kwwwwkkkwwwkkkwwwkkkwwwk','kwwwwkkkwwwkkkwwwkkkwwwk',
+    'kwwwwwwwwwwwwwwwwwwwwwwk','kwwwwwwwwwwwwwwwwwwwwwwk','.kwwwwwwwwwwwwwwwwwwwwk.',
+    '..kkkkkwwwwkkkkkkkkkkk..','......kwwwk','.....kwwkk','.....kkk']
+  sprite(52,7,bubble)
+  return canvas
 }

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "5a133d415fcd5b59d415",
+    "kind": "resource",
+    "category": "dev",
+    "title": "API deployment checklist",
+    "url": "https://developers.openai.com/api/docs/guides/deployment-checklist/",
+    "source": "OpenAI Developers",
+    "published": "2026-04-17T09:00:00+09:00",
+    "tags": [
+      "API"
+    ]
+  }
+]
