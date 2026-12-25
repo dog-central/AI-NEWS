@@ -30,7 +30,7 @@
 <div class="sideTop">
 <div class="search"><i data-icon="search"></i><input type="search" id="query" aria-label="검색" placeholder="가이드 검색"><kbd>/</kbd></div>
 <div id="tabs"></div>
-<div class="tools"><span id="count" aria-live="polite"></span><button id="filter"><i data-icon="filter"></i>필터</button></div>
+<div class="tools"><span id="count" aria-live="polite"></span><button id="filter" aria-haspopup="dialog"><i data-icon="filter"></i>태그 · 날짜 필터</button></div>
 <div id="applied"></div>
 </div>
 <div id="list"></div>
@@ -41,14 +41,18 @@
 <div id="content" tabindex="-1"></div>
 </main>
 </div>
-<dialog id="settings">
+<dialog id="settings" aria-labelledby="filterTitle">
 <form id="form">
-<div class="tools"><h2>필터</h2><button type="button" id="close" aria-label="닫기"><i data-icon="close"></i></button></div>
-<label for="tag">태그</label><select id="tag"></select>
-<label>기간 <small>한국 시간 기준</small></label><div id="presets"></div>
+<div class="tools"><h2 id="filterTitle">태그 · 날짜 필터</h2><button type="button" id="close" aria-label="닫기"><i data-icon="close"></i></button></div>
+<div class="filterBody">
+<h3 id="period"></h3><div id="presets"></div>
 <div class="dates"><label>시작일<input type="date" id="from"></label><label>종료일<input type="date" id="until"></label></div>
-<label for="order">정렬</label><select id="order"><option value="new">최신순</option><option value="old">오래된순</option><option value="abc">가나다순</option></select>
-<div class="actions"><button type="button" id="clear">초기화</button><button type="submit" class="primary">적용하기</button></div>
+<small>선택한 태그를 모두 포함하는 글만 표시합니다.</small>
+<div id="facets"></div>
+<div class="dates"><label>출처<select id="source"></select></label>
+<label>정렬<select id="order"><option value="new">최신순</option><option value="old">오래된순</option><option value="abc">가나다순</option></select></label></div>
+</div>
+<div class="actions"><button type="button" id="clear">초기화</button><button type="submit" class="primary" id="apply" aria-live="polite">적용하기</button></div>
 </form></dialog>
 <div role="status" id="toast" hidden></div>
 </body></html>

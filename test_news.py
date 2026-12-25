@@ -80,18 +80,30 @@ class NewsTests(unittest.TestCase):
             self.assertGreater(len(g['prompt']), 60)
 
     def test_guide_references_and_deduplication(self):
-        original = next(news.guides())
+        original = news.read_json(next(Path('guides').glob('*.json')))[0]
         record = original | dict(references=[dict(source='Example', url='https://example.org/guide')])
         def load(batch):
             with patch.object(Path, 'glob', return_value=[Path('batch.json')]), patch.object(news, 'read_json', return_value=batch):
                 return list(news.guides())
         self.assertEqual(load([record])[0]['references'], record['references'])
+        utc = record | dict(published='2026-12-24T15:01:00Z')
+        self.assertEqual(load([utc])[0]['published'], '2026-12-25T00:01:00+09:00')
         with self.assertRaises(ValueError):
             load([record | dict(references=[dict(source='Bad', url='javascript:alert(1)')])])
         with self.assertRaises(ValueError):
             load([record, record | dict(id='another-guide', title='A different title')])
         with self.assertRaises(ValueError):
             load([record, record | dict(id='another-guide', prompt='Other prompt')])
+
+    def test_tag_fields(self):
+        for entry in news.read_json(Path('annotations.json')).values():
+            self.assertTrue(news.tag_fields(entry)['facets']['tasks'])
+        entry = dict(title='Example', tasks=['테스트'], tools=['Codex'], tags=['경계값'])
+        self.assertEqual(news.tag_fields(entry)['tags'], ['테스트','Codex','경계값'])
+        self.assertEqual(news.tag_fields(entry | dict(tools=[]))['tags'], ['테스트','경계값'])
+        for bad in [dict(tasks=[]), dict(tools='Codex'), dict(tags=['codex']), dict(tags=[' '])]:
+            with self.assertRaises(ValueError):
+                news.tag_fields(entry | bad)
 
     def test_record_types(self):
         with tempfile.TemporaryDirectory() as folder:

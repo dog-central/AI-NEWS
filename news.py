@@ -285,6 +285,20 @@ def collect():
     print('New resources:', merge(candidates))
 
 
+def tag_fields(entry):
+    facets = {key: entry[key] for key in ('tasks', 'tools', 'tags')}
+    labels = []
+    for key, values in facets.items():
+        if (not isinstance(values, list) or (not values and key != 'tools')
+                or not all(isinstance(v, str) and 0 < len(v) <= 24 and v == v.strip() for v in values)):
+            raise ValueError(f'Invalid {key} in {entry["title"]}')
+        labels.extend(values)
+    if len({v.casefold() for v in labels}) != len(labels):
+        raise ValueError(f'Duplicate tags in {entry["title"]}')
+    # Keep flat tags for search, RSS and clients that predate the grouped filters.
+    return dict(facets=facets, tags=labels)
+
+
 def guides():
     seen = set()
     titles, prompts = set(), set()
@@ -293,14 +307,17 @@ def guides():
             if not re.fullmatch(r'[a-z0-9-]+', row['id']) or row['id'] in seen:
                 raise ValueError(f'Invalid or duplicate guide ID in {path}')
             seen.add(row['id'])
-            if row['category'] not in CATEGORIES or not datetime.fromisoformat(row['published']).tzinfo:
+            published = datetime.fromisoformat(row['published'])
+            if row['category'] not in CATEGORIES or not published.tzinfo:
                 raise ValueError(f'Invalid category or date in {path}')
+            row = dict(row, published=published.astimezone(KST).isoformat(timespec='seconds'))
             for k in ('title','intro','prompt','sample','check','source'):
                 if not isinstance(row[k], str) or not row[k].strip():
                     raise ValueError(f'Missing {k} in {path}')
-            for k in ('steps','tags'):
-                if not isinstance(row[k], list) or not row[k] or not all(isinstance(v,str) and v.strip() for v in row[k]):
-                    raise ValueError(f'Invalid {k} in {path}')
+            if not isinstance(row['steps'], list) or not row['steps'] or not all(isinstance(v,str) and v.strip() for v in row['steps']):
+                raise ValueError(f'Invalid steps in {path}')
+            row.update(tag_fields(row))
+            del row['tasks'], row['tools']
             title = signature(row)
             prompt = clean(row['prompt']).casefold()
             if title in titles or prompt in prompts:
@@ -328,6 +345,7 @@ def build():
             item['original'] = item['title']
             item['title'] = entry['title']
             item['tip'] = entry['tip']
+            item.update(tag_fields(entry))
     days = defaultdict(list)
     for item in items:
         days[item['published'][:10]].append(item)

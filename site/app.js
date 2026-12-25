@@ -76,6 +76,15 @@ let error=false, ready=false
 const reset=()=>{category='all';filters={};$('#query').value=''}
 const today=(n=0)=>new Date(Date.now()+32400000-86400000*n).toISOString().slice(0,10)
 const displayDate=r=>r.published.slice(0,10).replaceAll('-','.')
+const publisher=r=>r.source.split(' · ')[0]
+function dateLabel(row,full=false){
+  const date=el('time',displayDate(row))
+  date.dateTime=row.published
+  const label=row.kind==='guide'?'작성일':'원문 발행일'
+  date.title=label+' · 한국 시간'
+  if(full)date.prepend(icon('calendar'),label+' ')
+  return date
+}
 const address=(id)=>location.pathname+location.search+'#'+mode+'/'+id
 function toast(msg){
   clearTimeout(timer)
@@ -122,17 +131,36 @@ function route(){
   document.body.classList.toggle('browsing',!!m&&!id)
   render()
 }
+function matching(all,{tags=[],from,until,source}){
+  const q=$('#query').value.toLowerCase().trim().split(/\s+/)
+  return all.filter(r=>{
+    const text=[r.title,r.original,r.source,r.intro,r.prompt,r.tip,...r.tags].join(' ').toLowerCase()
+    const d=r.published.slice(0,10)
+    return (category==='all'||r.category===category)&&tags.every(t=>r.tags.includes(t))&&
+      (!source||publisher(r)===source)&&(!from||d>=from)&&(!until||d<=until)&&q.every(t=>text.includes(t))
+  })
+}
+function toggleTag(tag){
+  const tags=filters.tags||[]
+  filters.tags=tags.includes(tag)?tags.filter(t=>t!==tag):[...tags,tag]
+  document.body.classList.add('browsing')
+  render()
+}
+function tagList(row){
+  const tags=el('div',null,'tags')
+  for(const name of row.tags){
+    const b=button('#'+name,()=>toggleTag(name))
+    b.setAttribute('aria-pressed',!!filters.tags?.includes(name))
+    tags.append(b)
+  }
+  return tags
+}
 function render(){
   $$('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode))
   $('#query').placeholder=names[mode]+' 검색'
   const all=groups()
-  const q=$('#query').value.toLowerCase().trim().split(/\s+/)
-  const {tag,from,until,order}=filters
-  visible=all.filter(r=>{
-    const text=[r.title,r.original,r.source,r.intro,r.prompt,r.tip,...r.tags].join(' ').toLowerCase()
-    const d=r.published.slice(0,10)
-    return (category==='all'||r.category===category)&&(!tag||r.tags.includes(tag))&&(!from||d>=from)&&(!until||d<=until)&&q.every(t=>text.includes(t))
-  })
+  const {tags=[],from,until,order,source}=filters
+  visible=matching(all,filters)
   visible.sort((a,b)=>order==='abc'?a.title.localeCompare(b.title,'ko'):a.published.localeCompare(b.published)*(order==='old'?1:-1))
   const selected=visible.find(r=>r.id===current)||visible[0]
   current=selected?.id||''
@@ -140,10 +168,20 @@ function render(){
     const b=btn(label,key,()=>{category=key;render()})
     b.setAttribute('aria-pressed',category===key);return b
   }))
-  const active=[tag,from||until?[from||'처음',until||'오늘'].join(' ~ '):''].filter(Boolean)
-  $('#applied').replaceChildren()
-  if(active.length) $('#applied').append(btn(active.join(' · '),'close',()=>{filters={};render()}))
-  $('#filter').classList.toggle('blue',!!active.length)
+  const applied=$('#applied')
+  applied.replaceChildren()
+  function chip(label,remove){
+    const b=btn(label,'close',remove)
+    b.setAttribute('aria-label',label+' 해제')
+    applied.append(b)
+  }
+  for(const t of tags)chip(t,()=>toggleTag(t))
+  if(source)chip(source,()=>{delete filters.source;render()})
+  if(from||until)chip(from===until?from:[from||'처음',until||'현재'].join(' ~ '),()=>{
+    delete filters.from;delete filters.until;render()
+  })
+  if(order&&order!=='new')chip(order==='abc'?'가나다순':'오래된순',()=>{delete filters.order;render()})
+  $('#filter').classList.toggle('blue',!!applied.childElementCount)
   $('#count').textContent=names[mode]+' '+visible.length
   const list=$('#list')
   list.replaceChildren()
@@ -154,7 +192,9 @@ function render(){
     const badge=el('span',null,'tile '+r.category)
     badge.append(icon(r.icon||'world'))
     const copy=el('span')
-    copy.append(el('strong',r.title),el('small',r.kind==='guide'?cats[r.category]+'  ·  '+r.tags[0]:r.source+'  ·  '+displayDate(r)))
+    const meta=el('small')
+    meta.append(dateLabel(r),' · ',r.kind==='guide'?cats[r.category]+' · '+r.tags[0]:publisher(r))
+    copy.append(el('strong',r.title),meta)
     a.append(badge,copy)
     if(saved.has(r.id)) a.append(icon('save'))
     a.onclick=e=>{
@@ -223,9 +263,7 @@ function topbar(row,root){
 function guide(row,root){
   topbar(row,root)
   const intro=el('div',null,'intro'),text=el('div')
-  const tags=el('div',null,'tags')
-  for(const name of row.tags.slice(1))tags.append(button('#'+name,()=>{filters.tag=name;render();document.body.classList.add('browsing')}))
-  text.append(el('h1',row.title),el('p',row.intro),tags)
+  text.append(el('h1',row.title),dateLabel(row,true),el('p',row.intro),tagList(row))
   intro.append(text,illustration(row));root.append(intro)
   const steps=el('section',null,'steps')
   steps.append(heading('list','이렇게 해보세요'))
@@ -242,7 +280,7 @@ function guide(row,root){
   const cite=el('div',null,'cite')
   const links=el('div',null,'references')
   for(const ref of [row,...(row.references||[])])links.append(ext(ref.source,ref.url))
-  cite.append(el('small','참고 자료'),links,el('small','가이드 작성 '+displayDate(row)))
+  cite.append(el('small','참고 자료'),links)
   root.append(promptBox(row),result,check,cite)
 }
 function promptBox(row){
@@ -264,9 +302,9 @@ function promptBox(row){
 function resource(row,root){
   topbar(row,root)
   const section=el('div',null,'resource')
-  section.append(el('h1',row.title))
+  section.append(el('h1',row.title),dateLabel(row,true))
   if(row.original)section.append(el('p',row.original,'original'))
-  section.append(el('small',displayDate(row)+'  ·  '+row.tags.join('  ·  ')),ext('원문 읽기',row.url,'primary'))
+  section.append(tagList(row),ext('원문 읽기',row.url,'primary'))
   if(row.tip)section.append(heading('bulb','내 작업에 적용하기'),el('p',row.tip))
   if(row.kind==='resource'){
     const task=row.category==='game'?'게임 엔진, 구현할 장면, 플레이어가 할 행동':'개발 환경, 바꾸려는 동작, 현재 막힌 부분'
@@ -293,26 +331,105 @@ function resource(row,root){
 $$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.mode))
 $('#query').oninput=render
 $('#back').onclick=()=>document.body.classList.add('browsing')
+const facetNames={tasks:'작업 목적',tools:'도구 · 환경',tags:'세부 주제'}
+const draftTags=new Set()
+const readFilters=()=>({
+  tags:[...draftTags],from:$('#from').value,until:$('#until').value,
+  order:$('#order').value,source:$('#source').value
+})
+function preview(){
+  $('#until').setCustomValidity('')
+  const draft=readFilters(),rows=matching(groups(),draft)
+  const counts=new Map()
+  for(const r of rows)for(const t of r.tags)counts.set(t,(counts.get(t)||0)+1)
+  for(const panel of $$('#facets .choices')){
+    let shown=0,extra=0
+    for(const b of panel.querySelectorAll('[data-tag]')){
+      const t=b.dataset.tag,count=counts.get(t)||0
+      b.setAttribute('aria-pressed',draftTags.has(t))
+      b.disabled=!count&&!draftTags.has(t)
+      b.querySelector('span').textContent=count
+      b.hidden=b.disabled&&rows.length>0
+      if(b.hidden)continue
+      shown++
+      if(shown>12&&!panel.dataset.expanded&&!draftTags.has(t)){
+        b.hidden=true
+        extra++
+      }
+    }
+    const more=panel.querySelector('.more')
+    more.hidden=!extra
+    more.textContent='+'+extra+'개 더 보기'
+    panel.hidden=panel.previousElementSibling.hidden=!shown
+  }
+  for(const b of $$('#presets button')){
+    const n=Number(b.dataset.days)
+    b.setAttribute('aria-pressed',draft.from===(n?today(n-1):'')&&draft.until===(n?today():''))
+  }
+  $('#apply').textContent=rows.length+'건 보기'
+}
+function fillFilters(initial){
+  draftTags.clear()
+  for(const t of initial.tags||[])draftTags.add(t)
+  const rows=matching(groups(),{})
+  const sources=new Set(rows.map(publisher))
+  if(initial.source)sources.add(initial.source)
+  $('#source').replaceChildren(new Option('전체 출처',''),...[...sources].sort().map(t=>new Option(t,t)))
+  for(const id of ['source','from','until','order']) $('#'+id).value=initial[id]|| (id==='order'?'new':'')
+  $('#period').textContent=({guide:'작성일',resource:'원문 발행일',saved:'작성일 · 원문 발행일'})[mode]+' (한국 시간)'
+  const root=$('#facets')
+  root.replaceChildren()
+  for(const [key,label] of Object.entries(facetNames)){
+    const counts=new Map()
+    for(const r of rows){
+      for(const t of (r.facets||{tags:r.tags})[key]||[])counts.set(t,(counts.get(t)||0)+1)
+    }
+    // Keep applied tags removable even when a search or category change hides their matches.
+    for(const t of draftTags){
+      if(groups().some(r=>(r.facets||{tags:r.tags})[key]?.includes(t)))counts.set(t,Infinity)
+    }
+    if(!counts.size)continue
+    const sorted=[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a)||a.localeCompare(b,'ko'))
+    const panel=el('div',null,'choices')
+    root.append(el('h3',label),panel)
+    for(const t of sorted){
+      const b=button(t,()=>{
+        if(draftTags.has(t))draftTags.delete(t)
+        else draftTags.add(t)
+        preview()
+      })
+      b.dataset.tag=t
+      b.append(el('span'))
+      panel.append(b)
+    }
+    panel.append(button('',()=>{panel.dataset.expanded='true';preview()},'more'))
+  }
+  preview()
+  $('.filterBody').scrollTop=0
+}
 $('#filter').onclick=()=>{
-  const tags=[...new Set(groups().flatMap(r=>r.tags))].sort((a,b)=>a.localeCompare(b,'ko'))
-  $('#tag').replaceChildren(new Option('전체 태그',''),...tags.map(t=>new Option(t,t)))
-  for(const id of ['tag','from','until','order']) $('#'+id).value=filters[id]|| (id==='order'?'new':'')
+  fillFilters(filters)
   $('#settings').showModal()
 }
-for(const n of [0,7,30,90]) $('#presets').append(button(n?'최근 '+n+'일':'전체 기간',()=>{
-  $('#from').value=n?today(n-1):'';$('#until').value=n?today():''
-}))
+for(const n of [0,1,7,30,90]){
+  const b=button(!n?'전체 기간':n===1?'오늘':'최근 '+n+'일',()=>{
+    $('#from').value=n?today(n-1):'';$('#until').value=n?today():''
+    preview()
+  })
+  b.dataset.days=n
+  $('#presets').append(b)
+}
 $('#close').onclick=()=>$('#settings').close()
-$('#clear').onclick=()=>{filters={};$('#settings').close();render()}
+$('#clear').onclick=()=>fillFilters({})
 $('#form').onsubmit=e=>{
   e.preventDefault()
   if($('#until').value&&$('#from').value>$('#until').value){
     $('#until').setCustomValidity('시작일 이후의 날짜를 선택하세요.');$('#until').reportValidity();return
   }
-  filters=Object.fromEntries(['tag','from','until','order'].map(id=>[id,$('#'+id).value]))
+  filters=readFilters()
   $('#settings').close();render()
 }
-$('#form').oninput=$('#presets').onclick=()=>$('#until').setCustomValidity('')
+$('#form').oninput=preview
 $('#settings').onclose=()=>$('#until').setCustomValidity('')
 window.onhashchange=route
 window.onresize=()=>{const c=$('.prompt textarea');if(c){c.style.height='auto';c.style.height=c.scrollHeight+2+'px'}}

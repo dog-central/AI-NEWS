@@ -41,7 +41,10 @@ kbd{font:13px monospace;border:1px solid var(--line);border-radius:4px;padding:2
 #tabs button{flex:1;height:33px;font-size:14px;border-radius:8px;color:var(--mute)}
 #tabs button[aria-pressed=true]{background:var(--bg);color:var(--blue);box-shadow:0 1px 3px #19264818;font-weight:720}
 .tools{justify-content:space-between;color:var(--mute);font-size:14px;font-weight:600;padding:0 2px 10px}
-#applied button{font-size:13px;background:var(--tint);color:var(--blue);padding:5px 8px;margin-bottom:10px;border-radius:6px}
+#applied{display:flex;flex-wrap:wrap;gap:5px;max-height:20dvh;overflow:auto}
+#applied:not(:empty){margin-bottom:10px}
+#applied button{font-size:13px;background:var(--tint);color:var(--blue);padding:5px 8px;border-radius:6px}
+#filter{color:var(--blue)}
 #list,#reader{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 #list{padding:0 13px 10px;position:relative;flex:1}
 .row{gap:13px;border-radius:12px;padding:16px 12px;border:1px solid transparent;margin-bottom:3px}
@@ -50,6 +53,8 @@ kbd{font:13px monospace;border:1px solid var(--line);border-radius:4px;padding:2
 .row strong{display:block;font-size:16px;line-height:1.45;font-weight:660}
 small{font-size:13px;color:var(--mute);font-weight:480}
 .row small{display:block;margin-top:4px}
+time{font-variant-numeric:tabular-nums;white-space:nowrap}
+h1+time{display:flex;align-items:center;gap:6px;margin-top:10px;color:var(--mute);font-size:14px}
 .row>i{margin-left:auto;color:var(--blue);font-size:14px}
 .row>i svg,.mark[aria-pressed=true] svg{fill:currentColor}
 .tile{width:39px;height:39px;border-radius:11px;justify-content:center;flex:none;font-size:18px}
@@ -71,8 +76,9 @@ canvas{width:clamp(150px,14vw,200px);height:auto;image-rendering:pixelated;flex:
 h1{font-size:clamp(29px,2.45vw,38px);font-weight:790;letter-spacing:-.05em;line-height:1.32;text-wrap:balance}
 p{font-size:17px;line-height:1.78;color:var(--p);letter-spacing:-.018em}
 .intro p{margin-top:12px}
-.tags{color:var(--mute);gap:13px;font-size:14px;margin-top:13px}
-.tags button{font-weight:480}
+.tags{flex-wrap:wrap;gap:6px 12px;color:var(--mute);font-size:14px;margin-top:13px}
+.tags button{font-weight:530}
+.tags [aria-pressed=true]{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
 h2{font-size:21px;gap:9px;letter-spacing:-.04em}
 h2 i{font-size:18px;color:var(--blue)}
 .steps{padding:25px 0 29px}
@@ -94,7 +100,6 @@ h2 i{font-size:18px;color:var(--blue)}
 .cite a{font-size:15px;color:var(--blue)}
 .references{display:grid;gap:9px}
 .cite{align-items:baseline}
-.cite small:last-child{margin-left:auto}
 .cite i{vertical-align:middle;margin-left:5px}
 .pager{gap:24px;align-items:flex-start;margin-top:26px;justify-content:space-between}
 .pager button{max-width:48%;text-align:left;color:var(--p);font-size:15px}
@@ -102,7 +107,7 @@ h2 i{font-size:18px;color:var(--blue)}
 .pager .next{flex-direction:row-reverse;text-align:right;margin-left:auto}
 .resource{padding:38px 0;border-bottom:1px solid var(--line)}
 .resource .original{color:var(--mute)}
-.resource small{display:block;margin:18px 0}
+.resource .tags{margin:18px 0}
 .resource h2{margin-top:36px}
 .resource .prompt{margin-top:24px}
 .resource .prompt h2{margin-top:0}
@@ -110,15 +115,28 @@ h2 i{font-size:18px;color:var(--blue)}
 .related:hover{color:var(--blue)}
 .empty{padding:52px 0;gap:14px;flex-direction:column;text-align:center}
 .empty button{color:var(--blue)}
-dialog{max-width:min(92%,400px);width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);padding:25px;border-radius:18px}
+dialog{max-width:min(94%,600px);width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);padding:0;border-radius:18px;max-height:92dvh}
 dialog::backdrop{background:#09163166}
+dialog form{display:flex;flex-direction:column;max-height:91dvh;--pad:clamp(15px,4vw,24px)}
+dialog .tools{padding:16px var(--pad);border-bottom:1px solid var(--line)}
+#close{font-size:19px;padding:4px}
+.filterBody{overflow:auto;padding:12px var(--pad) 20px;scrollbar-width:thin}
 dialog h2{color:var(--text)}
-dialog label{font-size:14px;font-weight:640;display:block;margin:16px 0 6px}
-dialog input,select{display:block;border:1px solid var(--line);border-radius:8px;padding:10px 8px;width:100%;background:var(--side);font-size:15px}
-#presets,.dates,.actions{display:flex;gap:6px}
-#presets button{flex:1;font-size:13px;padding:8px 0;background:var(--tint);border-radius:6px}
+dialog label,dialog h3{font-size:15px;font-weight:660;display:block;margin:16px 0 7px}
+dialog input,select{display:block;border:1px solid var(--line);border-radius:8px;margin-top:5px;padding:9px 6px;min-width:0;width:100%;background:var(--side);font-size:14px;font-weight:500}
+#presets,.dates,.actions,.choices{display:flex;gap:6px}
+.choices,#presets{flex-wrap:wrap}
+.choices button,#presets button{font-size:14px;padding:6px 10px;color:var(--p);border:1px solid var(--line);border-radius:8px;font-weight:550}
+.choices span{font-size:12px;opacity:.8;font-variant-numeric:tabular-nums}
+.choices .more{color:var(--blue);border-color:transparent}
+.choices button:disabled{opacity:.43;cursor:default}
+#form button[aria-pressed=true],.choices button:enabled:hover,#presets button:hover{color:var(--blue);border-color:var(--stroke);background:var(--tint)}
+#presets button{flex:auto;padding:7px 4px;font-size:13px}
+#period{margin-top:0}
+.filterBody>small{display:block;border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
 .dates label{flex:1;min-width:0}
-.actions{margin-top:24px;justify-content:space-between}
+.actions{border-top:1px solid var(--line);padding:14px var(--pad);justify-content:space-between}
+#apply{min-width:115px;justify-content:center}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#202b40;padding:10px 22px;color:white;border-radius:10px;white-space:nowrap}
 @media(min-width:1651px){.shell{border-inline:1px solid var(--line)}}
 @media(max-width:1100px){
@@ -158,7 +176,6 @@ dialog input,select{display:block;border:1px solid var(--line);border-radius:8px
  .promptBar button{font-size:13px}
  .promptBar h2{font-size:16px}
  .prompt textarea{padding:15px}
- .cite small:last-child{margin-left:0}
  .pager button{font-size:14px}
  kbd{display:none}
 }
