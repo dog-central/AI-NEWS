@@ -36,6 +36,17 @@ class NewsTests(unittest.TestCase):
         self.assertTrue(index.add(self.item(title='기술직 채용 29% 감소, AI 코딩 도입 영향')))
         self.assertFalse(index.add(self.item(title='AI 코딩 쓰는 기업, 기술직 채용 29% 줄었다',url='https://example.com/b')))
 
+    def test_shared_inbox(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(news, 'ARCHIVE', Path(folder)):
+            batch = [None, {}, self.raw, self.raw | dict(url='https://example.org/b')]
+            news.save(Path(folder, 'batch.json'), batch)
+            with patch('builtins.print') as warn:
+                rows = list(news.inbox(self.now, Path(folder)))
+            self.assertEqual(warn.call_count, 2)
+            self.assertEqual(len(rows), 2)
+            self.assertEqual(news.merge(rows + [self.item()]), 1)
+            self.assertEqual(news.merge(rows), 0)
+
     def test_validate(self):
         for bad in [dict(url='javascript:alert(1)'), dict(category='sport'), dict(published='2027-02-01T12:00:00Z'),
                     dict(published='2025-12-01'), dict(tags='invalid')]:

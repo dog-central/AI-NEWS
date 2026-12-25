@@ -240,18 +240,33 @@ def merge(items):
     return sum(map(len, additions.values()))
 
 
+def inbox(now, directory=Path('inbox')):
+    for path in sorted(directory.glob('*.json')):
+        try:
+            if path.stat().st_size > 150_000:
+                raise ValueError('Batch too large')
+            batch = read_json(path)
+            if not isinstance(batch, list) or len(batch) > 20:
+                raise ValueError('Expected at most 20 stories')
+        except (ValueError, RecursionError):
+            print(f'::warning::Invalid batch: {path.name!r}')
+            continue
+        for i, raw in enumerate(batch):
+            try:
+                yield story(raw, now)
+            except (AttributeError, TypeError, KeyError, ValueError, OverflowError):
+                print(f'::warning::Skipping invalid story {i+1} in {path.name!r}')
+
+
 def collect():
     now = datetime.now(KST)
-    candidates = []
-    for path in sorted(Path('inbox').glob('*.json')):
-        batch = read_json(path)
-        if not isinstance(batch, list) or len(batch) > 20:
-            raise ValueError(f'Invalid batch: {path}')
-        candidates.extend(story(raw, now) for raw in batch)
+    candidates = list(inbox(now))
     with ThreadPoolExecutor(max_workers=5) as pool:
         batches = list(pool.map(fetch, FEEDS))
-    if all(b is None for b in batches) and not candidates:
-        raise RuntimeError('All feeds unavailable')
+    if all(b is None for b in batches):
+        if not candidates:
+            raise RuntimeError('All feeds unavailable')
+        print('::warning::All RSS feeds unavailable')
     for batch in batches:
         for raw in batch or []:
             try:

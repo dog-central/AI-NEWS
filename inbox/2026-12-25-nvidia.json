@@ -1,0 +1,13 @@
+[
+  {
+    "category": "dev",
+    "title": "NVIDIA, PyTorch로 Nemotron 3.5 Decision을 미세 조정하는 방법 공개",
+    "source": "NVIDIA Technical Blog",
+    "url": "https://developer.nvidia.com/blog/fine-tune-nvidia-nemotron-3-5-decision-with-pytorch/",
+    "published": "2026-12-17T18:00:00Z",
+    "tags": [
+      "PyTorch",
+      "파인튜닝"
+    ]
+  }
+]
