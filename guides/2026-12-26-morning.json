@@ -1,0 +1,91 @@
+[
+  {
+    "id": "seeded-balance-sim",
+    "category": "game",
+    "icon": "game",
+    "title": "같은 시드로 밸런스 변경 전후 비교하기",
+    "tasks": [
+      "밸런스 조정",
+      "테스트",
+      "자동화"
+    ],
+    "tools": [
+      "Claude Code",
+      "Codex"
+    ],
+    "tags": [
+      "시뮬레이션",
+      "회귀 테스트",
+      "재현성",
+      "게임 밸런스"
+    ],
+    "intro": "AI가 만든 전투 코드가 빌드는 통과하지만 난이도를 망가뜨릴 수 있습니다. Claude Code나 Codex에 화면 없는 반복 플레이를 설계하게 하되, 같은 봇 정책과 같은 난수 시드로 변경 전후를 짝지어 비교하세요. 커뮤니티 사례에서는 규칙 기반 봇을 빌드·난이도별로 반복 실행해 승률, 사망 원인과 맵 시간을 확인했습니다. 아래 수치는 설명용 예시입니다.",
+    "steps": [
+      "먼저 반증 가능한 질문을 하나 정하세요.|예를 들어 ‘방어 아이템 가격을 바꿔도 보통 빌드의 20개 고정 시드 승수가 8~12회인가?’처럼 정책, 시드 수, 지표와 허용 범위를 먼저 고정합니다.",
+      "출시 게임의 규칙을 그대로 호출하게 하세요.|렌더링과 입력 대기만 빼고 피해 계산, 보상, 상점과 승패 판정은 실제 게임 로직을 사용합니다. 별도 계산식을 복제하면 게임이 아니라 복제본만 측정하게 됩니다.",
+      "같은 정책과 시드로 두 번 돌리세요.|변경 전 결과를 보관하고 한 묶음의 밸런스 값만 바꾼 뒤 같은 순서의 시드를 다시 실행합니다. 각 실행에 버전, 정책 버전, 시드, 승패, 도달 구간, 소요 턴과 실패 원인을 남깁니다.",
+      "AI에는 요약과 이상 시드 선별을 맡기세요.|전체 평균만 보지 말고 승패가 뒤집힌 시드를 뽑아 단일 실행 로그로 재생합니다. 봇 승률을 사람의 체감 난이도로 단정하지 말고 대표 구간은 직접 플레이합니다."
+    ],
+    "prompt": "현재 저장소를 읽고 밸런스 변경 전후를 비교할 최소 헤드리스 실험을 설계해 줘. 아직 파일은 바꾸지 마.\n\n질문: 방어 아이템 가격 변경 뒤에도 ‘보통’ 정책의 20개 고정 시드 승수가 8~12회인가?\n비교 대상: 현재 main과 작업 브랜치\n정책: 체력 35% 이하면 회복, 그 외에는 가장 가까운 적 공격\n고정 시드: 1001부터 1020까지\n\n렌더링·애니메이션·실시간 대기는 제외하되 피해, 보상, 상점, RNG와 승패 판정은 출시 게임의 같은 함수를 호출해야 해. 규칙을 새로 복제하지 마.\n먼저 실제로 재사용할 파일과 함수, 숨은 시간·난수 의존성을 표로 적어 줘. 그다음 JSONL 출력 스키마와 실행 명령 초안, 같은 시드를 두 번 실행했을 때 완전히 같아야 할 필드, 변경 전후 비교 표를 제안해 줘.\n확인할 수 없는 경로는 미확인으로 표시하고, 봇 결과를 사람 난이도로 일반화하지 마.",
+    "sample": "가상의 출력 예시\n재사용 후보　Combat.ResolveHit, RewardTable.Draw, RunState.Advance — 실제 경로는 저장소에서 확인 필요\n숨은 의존성　현재 시각으로 초기화되는 RNG가 있으면 시드 주입으로 교체\nJSONL　{\"version\":\"before\",\"policy\":\"normal-v1\",\"seed\":1007,\"win\":false,\"stage\":4,\"turns\":312,\"reason\":\"elite\"}\n비교　승수 10→7로 허용 범위 이탈. 시드 1007·1014·1019에서만 승패가 뒤집힘. 세 시드의 피해·구매 로그를 우선 재생.",
+    "check": "같은 커밋·정책·시드를 두 번 실행해 JSONL의 게임 결과가 일치해야 합니다. 다르면 wall clock, 전역 상태, 순회 순서나 시드 밖 난수를 찾으세요. 변경 후 결과만 달라졌다면 승패가 뒤집힌 동일 시드를 상세 로그로 재생합니다. 정책 코드나 시드 집합까지 함께 바뀌었거나 실제 게임 로직 대신 복제 계산을 썼다면 비교를 무효로 처리하세요.",
+    "source": "Reddit r/aigamedev · 규칙 기반 봇으로 로그라이트 밸런스를 반복 검증한 사례",
+    "url": "https://www.reddit.com/r/aigamedev/comments/1yho79w/how_we_keep_our_roguelite_balanced_when_ai_agents/",
+    "references": [
+      {
+        "source": "GitHub · Coreward의 시드 기반 순수 시뮬레이션과 headless balance runner 구현",
+        "url": "https://github.com/GlennMeyer/coreward"
+      },
+      {
+        "source": "GitHub · 같은 게임 로직·정책·시드로 비교하는 실습 계약",
+        "url": "https://github.com/nitzangames/headless-game-balance/blob/main/SKILL.md"
+      }
+    ],
+    "published": "2026-12-26T08:59:00+09:00"
+  },
+  {
+    "id": "parallel-agent-worktrees",
+    "category": "dev",
+    "icon": "terminal",
+    "title": "AI 작업 두 개를 Git worktree로 격리하기",
+    "tasks": [
+      "작업 관리",
+      "코드 작성",
+      "코드 리뷰"
+    ],
+    "tools": [
+      "Git",
+      "Claude Code",
+      "Codex"
+    ],
+    "tags": [
+      "코딩 에이전트",
+      "작업 격리",
+      "git worktree",
+      "병렬 작업"
+    ],
+    "intro": "같은 폴더에서 두 코딩 에이전트를 실행하면 한쪽이 다른 쪽의 파일과 Git 상태를 덮을 수 있습니다. Git worktree로 작업마다 별도 폴더와 브랜치를 만들고, Claude Code나 Codex는 각 폴더 안에서만 작업하게 하세요. 실무자 토론에서는 병렬 구현 뒤 diff 검토·테스트·병합을 한 번에 하나씩 처리하고, 빌드 출력과 포트도 분리하는 방식이 반복해서 제안됐습니다.",
+    "steps": [
+      "겹치지 않는 작업과 기준 커밋을 고르세요.|인증 기능과 문서 수정처럼 독립적인 두 작업만 병렬화합니다. main의 미커밋 변경을 먼저 확인하고 두 worktree가 같은 기준 커밋에서 시작했는지 기록합니다.",
+      "작업마다 브랜치와 폴더를 만드세요.|예: git worktree add ../app-auth -b agent/auth main, git worktree add ../app-docs -b agent/docs main. 각 에이전트의 작업 디렉터리를 해당 폴더로 지정하고 허용 파일과 완료 조건을 따로 줍니다.",
+      "작업 결과를 커밋 단위로 받으세요.|각 에이전트가 현재 경로·브랜치, 변경 파일, 테스트 결과와 커밋 SHA를 보고하게 합니다. 공유 포트, 데이터베이스와 빌드 출력 경로가 있으면 작업별 값으로 나눕니다.",
+      "검토와 병합은 직렬로 처리하세요.|한 작업씩 diff를 읽고 테스트한 뒤 merge 또는 cherry-pick합니다. main이 움직였다고 완성 파일을 통째로 복사하지 마세요. 병합을 확인한 뒤 git worktree remove로 연결된 작업 폴더를 정리합니다."
+    ],
+    "prompt": "너는 현재 Git worktree 안에서 한 작업만 수행하는 코딩 에이전트야.\n목표: 사용자 프로필 API의 누락된 404 테스트를 추가한다.\n허용 범위: tests/profile/ 아래의 테스트 파일만 수정한다. 애플리케이션 코드, main 브랜치, 다른 worktree는 수정하지 않는다.\n\n시작 전에 pwd, git branch --show-current, git status --short와 기준 커밋을 확인해 줘. 브랜치가 agent/profile-test가 아니거나 기존 변경이 있으면 멈추고 보고해.\n현재 동작과 테스트 명령을 확인한 뒤 실패하는 테스트를 먼저 만들고, 지정한 테스트만 실행해. merge, rebase, push와 다른 worktree 정리는 하지 마.\n마지막에는 변경 파일, 실행한 명령과 실제 결과, 남은 위험, 커밋 SHA를 적어 줘. 커밋하지 못했으면 SHA 대신 그 이유를 적어.",
+    "sample": "가상의 완료 보고 예시\n경로　../app-profile\n브랜치　agent/profile-test / 기준 a1b2c3d\n변경　tests/profile/test_get_profile.py에 없는 사용자 404 사례 1건 추가\n검증　pytest tests/profile/test_get_profile.py -q → 6 passed\n범위 확인　git diff --name-only 결과 허용 경로 1개\n커밋　d4e5f6a\n남은 위험　전체 테스트는 실행하지 않음.",
+    "check": "git worktree list에서 각 폴더가 서로 다른 브랜치를 가리키는지, 각 diff가 허용 경로만 바꾸는지 확인합니다. 테스트나 서버가 충돌하면 worktree만 분리된 것이므로 포트·데이터베이스·빌드 출력 경로도 나누세요. 병합은 하나씩 수행하고 첫 병합 뒤 두 번째 diff와 테스트를 다시 확인합니다. 브랜치가 달라도 같은 파일을 크게 바꿨다면 병렬화 이점보다 충돌 위험이 크므로 순차 작업으로 돌립니다.",
+    "source": "Reddit r/ClaudeCode · worktree별 세션과 직렬 병합에서 겪은 실패 대처",
+    "url": "https://www.reddit.com/r/ClaudeCode/comments/1yfzifx/whats_your_preferred_way_to_run_multiple/",
+    "references": [
+      {
+        "source": "Git 공식 문서 · 여러 working tree의 생성·목록·정리",
+        "url": "https://git-scm.com/docs/git-worktree"
+      },
+      {
+        "source": "Reddit r/codex · 같은 프로젝트의 병렬 작업 충돌과 worktree 사용 경험",
+        "url": "https://www.reddit.com/r/codex/comments/1uvuh8l/how_do_you_handle_parallel_work_on_the_same_project/"
+      }
+    ],
+    "published": "2026-12-26T08:59:00+09:00"
+  }
+]
