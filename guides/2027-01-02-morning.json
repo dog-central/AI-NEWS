@@ -1,0 +1,52 @@
+[
+  {
+    "id": "ai-editor-tools-for-game-worlds",
+    "category": "game",
+    "icon": "game",
+    "title": "AI에게 게임 월드용 에디터 도구부터 만들게 하기",
+    "tasks": [
+      "레벨 제작",
+      "에디터 자동화",
+      "아트 디렉션"
+    ],
+    "tools": [
+      "Unreal Engine 5",
+      "Unreal Python Editor Script Plugin",
+      "Unity Editor Tools",
+      "Claude Code"
+    ],
+    "tags": [
+      "레벨 제작",
+      "에디터 자동화",
+      "프로시저럴 배치",
+      "아트 디렉션"
+    ],
+    "intro": "AI에게 다리·벽·도로·강을 장면마다 직접 배치하게 하면 수정이 반복되고 결과가 고정된 산출물에 묶입니다. 한 개발자는 AI가 사람과 함께 쓸 수 있는 작은 에디터 도구를 먼저 만들고, 새 에셋은 참조 시트로 스타일을 고정한다고 설명했습니다. 이 가이드는 그 경험담을 Unreal과 Unity의 공식 에디터 자동화 기능으로 교차 확인해, 반복 가능한 월드 제작 도구를 먼저 만들고 사람이 파라미터를 조정하는 흐름으로 정리한 실습입니다.",
+    "steps": [
+      "반복되는 장면 작업을 하나의 도구 계약으로 줄이세요.|‘강을 만들어 줘’가 아니라 시작점·끝점·폭·곡률·둑 프리팹·스냅 단위·생성 결과를 입력과 출력으로 적습니다. 이번 도구가 다루지 않는 지형 조각, 물리, 런타임 게임플레이는 범위 밖으로 둡니다.",
+      "AI에게 장면 전체가 아니라 편집기 도구를 만들게 하세요.|현재 엔진 버전과 기존 프리팹·폴더·좌표계·Undo 규칙을 먼저 읽게 한 뒤, 선택한 두 점과 파라미터로 결과를 생성하는 Editor-only 스크립트 또는 커스텀 툴의 계획을 받습니다. Unreal Python은 에디터에서만 동작하고 게임 런타임 스크립트가 아니므로, 실행 위치를 혼동하지 않게 명시합니다.",
+      "참조 시트와 파라미터를 먼저 승인하세요.|새 오브젝트를 추가하기 전에 색상·재질·실루엣·스케일·반복 금지 요소를 한 장의 참조 시트와 숫자 파라미터로 고정합니다. AI가 새 화풍이나 프리팹을 임의로 만들면 생성하지 말고, 기존 시트와 다른 점을 먼저 보고하게 합니다.",
+      "작은 샘플 장면에서 도구를 검증하세요.|같은 입력으로 세 번 실행해 배치 위치, 이름, 참조, Undo/재실행 결과가 일관적인지 확인합니다. 도구가 원하는 모양을 만들더라도 피벗·스케일·충돌·스타일이 계약을 벗어나면 실패이며, 장면 파일을 손으로 고치기보다 입력 파라미터나 도구를 수정합니다."
+    ],
+    "prompt": "현재 게임 저장소에서 반복되는 월드 제작 작업 하나를 사람이 조정할 수 있는 Editor-only 도구로 바꾸는 계획을 작성해 줘. 먼저 실제 엔진 버전, 에디터 자동화 플러그인, 기존 프리팹·폴더·좌표계·스냅·Undo 규칙을 읽고 파일 경로 근거와 함께 적어. 확인하지 못한 값은 미확인으로 표시해. 이번 작업은 ‘두 점과 폭을 입력해 기존 도로 프리팹을 배치하는 도구’만 대상으로 하고, 장면 전체 생성·새 에셋 다운로드·런타임 게임플레이 코드는 제외해. 구현 전 입력 파라미터, 생성 결과, 수정 범위, 참조 시트에 고정할 스타일 항목, 실패 조건을 표로 제시해. 승인 후에는 Unreal Editor Python 또는 Unity Editor Tool 중 현재 저장소에 맞는 하나만 사용하고, 같은 입력 3회 실행·Undo/Redo·프리팹 참조·피벗·스케일을 확인하는 명령과 사람이 볼 플레이테스트 절차를 보고해.",
+    "sample": "직접 만든 출력 형식 예시\\n도구 계약　start=(0,0,0), end=(40,0,0), width=4m, snap=1m, prefab=Road_Straight\\n참조 시트　아스팔트 색상·차선 폭·가드레일 높이·반복을 피할 변형 3개를 승인 전 고정\\n생성 결과　World/Tools/RoadTool이 도로 10개를 배치하고 각 인스턴스가 Road_Straight를 참조\\n검증　같은 입력 3회에서 좌표·회전·스케일이 동일하고 Undo 한 번으로 전체 생성물이 제거됨\\n실패 판정　절대 경로를 참조하거나 새 머티리얼을 임의 생성하거나 런타임 빌드에서만 동작하면 보류",
+    "check": "도구가 실제 저장소의 프리팹과 좌표계를 사용하고, 장면마다 복사한 결과물이 아니라 재실행 가능한 입력을 남기는지 확인합니다. 같은 입력 세 번의 배치 좌표·회전·스케일·참조가 같아야 하며, Undo/Redo가 한 작업 단위로 동작해야 합니다. Unreal Python은 에디터 전용이므로 PIE나 패키징된 게임에서 동작한다고 표현하면 실패입니다. Unity에서는 전역 도구와 선택된 컴포넌트에만 나타나는 contextual tool을 구분합니다. 최종 화풍과 배치 감각은 자동 판정하지 말고 참조 시트와 사람이 직접 비교합니다.",
+    "source": "Reddit r/aigamedev · AI와 사람이 함께 쓰는 레벨 제작 도구 및 참조 시트 중심의 게임 개발 워크플로",
+    "url": "https://www.reddit.com/r/aigamedev/comments/1ytv3sq/describe_your_ai_game_dev_workflow_heres_mine/",
+    "references": [
+      {
+        "source": "Epic Games 공식 문서 · Unreal Editor 자동화와 반복 가능한 레벨 배치",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/scripting-and-automating-the-unreal-editor"
+      },
+      {
+        "source": "Epic Games 공식 문서 · Unreal Python 플러그인 활성화, 에디터 전용 실행과 headless commandlet",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/scripting-the-unreal-editor-using-python"
+      },
+      {
+        "source": "Unity 공식 문서 · Scene View의 전역·선택 대상 커스텀 Editor 도구",
+        "url": "https://docs.unity3d.com/ru/current/Manual/UsingCustomEditorTools.html"
+      }
+    ],
+    "published": "2027-01-02T08:56:06+09:00"
+  }
+]
