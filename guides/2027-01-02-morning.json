@@ -11,8 +11,7 @@
     ],
     "tools": [
       "Unreal Engine 5",
-      "Unreal Python Editor Script Plugin",
-      "Unity Editor Tools",
+      "Unity",
       "Claude Code"
     ],
     "tags": [
